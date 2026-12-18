@@ -1,9 +1,12 @@
+// Shared by every page: input modality, mobile menu, header state and the
+// contact dialog. Page scripts live in src/pages/.
 const root = document.documentElement
 document.addEventListener('keydown', () => { root.dataset.input = 'keyboard' }, true)
 document.addEventListener('pointerdown', () => { root.dataset.input = 'pointer' }, true)
 
-const menu = document.querySelector('.menu')
-const nav = document.querySelector('nav')
+const header = document.querySelector('.topbar')
+const menu = header.querySelector('.menu')
+const nav = header.querySelector('nav')
 const compact = matchMedia('(max-width: 800px)')
 
 function setMenu(open) {
@@ -30,40 +33,33 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const links = Array.from(nav.querySelectorAll('a'))
-const sections = links.map(link => document.querySelector(link.hash))
-function markSection() {
-  nav.parentElement.classList.toggle("scrolled", scrollY > 0)
-  const anchor = Math.max(innerHeight * .32, nav.parentElement.offsetHeight + 1)
-  const active = sections.findIndex(section => {
-    const { top, bottom } = section.getBoundingClientRect()
-    return top <= anchor && bottom > anchor
-  })
-  links.forEach((link, index) => {
-    if (link.hasAttribute('aria-current') === (index === active)) return
-    if (index === active) link.setAttribute('aria-current', 'location')
-    else link.removeAttribute('aria-current')
-  })
-}
-markSection()
-window.addEventListener('scroll', markSection, { passive: true })
-window.addEventListener('resize', markSection)
+const markScrolled = () => header.classList.toggle('scrolled', scrollY > 0)
+markScrolled()
+addEventListener('scroll', markScrolled, { passive: true })
 
+// Every link to the studio inbox opens the dialog, so visitors without a
+// mail app can still copy the address. data-contact picks the prompt.
+const prompts = {
+  founder: ['Build with us', 'Tell us what you’re building, what works and what broke last week. If you have a video of the prototype, send a link.'],
+  partner: ['Partner with us', 'Tell us what you make or which line you run, and the kind of partnership you have in mind. A datasheet or a photo of the shop floor helps.'],
+  careers: ['Join the studio', 'Send a short note about what you’d like to work on and a photo of something you’ve built.'],
+  visit: ['Visit the workshop', 'Tell us when you’d like to come by and what you’re working on. The lab is open Monday to Saturday.'],
+  general: ['Get in touch', 'Have a question, a partnership in mind or a problem on your factory floor? Write to the studio.'],
+}
 const dialog = document.querySelector('dialog')
 const copy = dialog.querySelector('.copy')
 const status = copy.querySelector('[role="status"]')
 const address = dialog.querySelector('.mail > span')
 let reset
-for (const trigger of document.querySelectorAll('[data-contact]')) {
+for (const trigger of document.querySelectorAll('a[href^="mailto:capital@yukti.vc"]')) {
+  if (dialog.contains(trigger)) continue
   trigger.setAttribute('aria-haspopup', 'dialog')
   trigger.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    const founder = trigger.dataset.contact === 'founder'
-    dialog.querySelector('h2').textContent = founder ? 'Build with us' : 'Get in touch'
-    dialog.querySelector('p').textContent = founder
-      ? 'Tell us what you’re building, what works and what broke last week. If you have a video of the prototype, send a link.'
-      : 'Have a question, a partnership in mind or a problem on your factory floor? Write to the studio.'
+    const [heading, text] = prompts[trigger.dataset.contact] ?? prompts.general
+    dialog.querySelector('h2').textContent = heading
+    dialog.querySelector('p').textContent = text
     dialog.querySelector('a').href = trigger.href
     dialog.showModal()
   })

@@ -9,6 +9,7 @@
     "test": "npm run build && playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2"
