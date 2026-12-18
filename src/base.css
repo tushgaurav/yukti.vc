@@ -136,7 +136,10 @@ nav#navigation a[aria-current]::after { background: var(--orange); height: 3px }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4.6vw; gap: 20px }
 .band-blue { background: var(--blue); color: var(--paper); --rule: rgb(255 255 255 / .32) }
 .band-ink { background: var(--ink); color: var(--paper); --rule: rgb(255 255 255 / .3); --muted: #cfcec7 }
-.band-orange { background: var(--orange); color: var(--ink); --rule: rgb(17 17 17 / .3); --muted: #2b2b28 }
+.band-orange { background: var(--orange); color: var(--ink); --rule: rgb(17 17 17 / .3); --muted: #1d1d1b }
+/* currentColor rings vanish when a button's text matches the band. */
+.band-ink :focus-visible, .band-blue :focus-visible { outline-color: var(--paper) }
+.band-orange :focus-visible { outline-color: var(--ink) }
 .band-blue .action:not(.ghost), .band-orange .action:not(.ghost) { background: var(--ink); color: var(--paper) }
 h2 { font-size: 6.2vw; line-height: .99; letter-spacing: -.066em }
 h3 { font-size: clamp(26px, 2.8vw, 68px); letter-spacing: -.052em; line-height: 1.05 }
@@ -171,12 +174,29 @@ details[open] summary::after { transform: rotate(45deg) }
 details p { max-width: 36em; padding: 0 1em 1.6em 0 }
 details a { text-decoration: underline; text-underline-offset: .18em }
 
-/* Marquee: put the list twice, the second copy aria-hidden. */
-.marquee { overflow: clip; display: flex; width: 100%; user-select: none }
-.marquee > * { display: flex; flex-shrink: 0; gap: var(--marquee-gap, 4vw); padding-right: var(--marquee-gap, 4vw); white-space: nowrap }
+/* Marquee: put the list twice, the second copy aria-hidden. site.js adds
+   a pause button (WCAG 2.2.2), an end cap in the marquee's background. */
+.marquee { position: relative; overflow: clip; display: flex; width: 100%; user-select: none }
+.marquee > ul { display: flex; flex-shrink: 0; gap: var(--marquee-gap, 4vw); padding-right: var(--marquee-gap, 4vw); white-space: nowrap }
+.marquee-toggle {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: none;
+  place-items: center;
+  width: max(64px, 5.6vw);
+  font-size: max(20px, 1.4vw);
+  background-color: inherit;
+  border-left: 1px solid var(--rule);
+}
+.marquee-toggle:focus-visible { outline-offset: -6px }
+.marquee-toggle .play { display: none; fill: currentColor; stroke: none }
+.marquee.paused .marquee-toggle .play { display: block }
+.marquee.paused .marquee-toggle .pause { display: none }
 @media (prefers-reduced-motion: no-preference) {
-  .marquee > * { animation: marquee var(--marquee-time, 60s) linear infinite }
-  .marquee:hover > * { animation-play-state: paused }
+  .marquee > ul { animation: marquee var(--marquee-time, 60s) linear infinite }
+  .marquee:hover > ul, .marquee.paused > ul { animation-play-state: paused }
+  .marquee-toggle { display: grid }
 }
 @keyframes marquee { to { transform: translateX(-100%) } }
 
@@ -285,12 +305,13 @@ dialog .action { font-size: 16px; width: 100%; justify-content: center }
   }
   nav#navigation a { font-size: 23px; min-height: 52px; letter-spacing: -.04em }
   .section { padding-block: max(54px, 9vw) }
-  h2 { font-size: 12vw }
+  h2 { font-size: min(12vw, 64px) }
   .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 9vw }
   .faq { display: block }
   .faq h2 { margin-bottom: .65em }
   .site-footer { padding-block: 44px 24px }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 5vw }
+  .site-footer .footer-brand { font-size: 24px }
   .footer-col { font-size: 16px }
   .back { grid-column: 1/-1; justify-self: start; font-size: 16px }
   .footer-base { flex-direction: column; gap: .5em; margin-top: 28px; font-size: 13px }

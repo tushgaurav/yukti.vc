@@ -166,13 +166,9 @@ test('every perk has a name, a detail and a claim line', async ({ page }) => {
   }
 })
 
-// Product bug: the root's scroll-padding-top only reserves the header
-// (var(--head)), not the sticky .perk-filter bar below it. Moving focus up the
-// perk list with Shift+Tab scrolls each focused <summary> to just under the
-// header, where the filter bar covers it completely (WCAG 2.4.11 Focus Not
-// Obscured). Seen at 1024 and 1280px in Chromium and WebKit. Remove fixme once
-// the scroll padding (or a scroll-margin on the rows) accounts for the bar.
-test.fixme('keyboard focus moving up the perk list is never hidden behind the sticky filter bar', async ({ page, browserName }) => {
+// The root's scroll-padding-top reserves the header; each row's
+// scroll-margin-top reserves the sticky filter bar below it (WCAG 2.4.11).
+test('keyboard focus moving up the perk list is never hidden behind the sticky filter bar', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/partners/')
   const summaries = page.locator('.perk-list summary')

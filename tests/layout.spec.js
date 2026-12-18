@@ -1,7 +1,7 @@
 import { PAGES, expect, fontsReady, loadAllImages, test } from './fixtures.js'
 
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920]
-const NOTICE = 'Team profiles, terms, facilities and partners on this site are samples.'
+const NOTICE = 'Team profiles, terms, timings, facilities, milestones and partners on this site are samples.'
 
 for (const { path, nav, footer } of PAGES) {
   test.describe(`page ${path}`, () => {

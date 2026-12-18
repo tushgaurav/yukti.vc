@@ -33,6 +33,20 @@ document.addEventListener('keydown', event => {
   }
 })
 
+// Moving text needs a way to stop it. Hidden under reduced motion by CSS.
+for (const marquee of document.querySelectorAll('.marquee')) {
+  const toggle = document.createElement('button')
+  toggle.type = 'button'
+  toggle.className = 'marquee-toggle'
+  toggle.setAttribute('aria-label', 'Pause scrolling names')
+  toggle.setAttribute('aria-pressed', 'false')
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4.5v15l13-7.5z"/></svg>'
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-pressed', String(marquee.classList.toggle('paused')))
+  })
+  marquee.append(toggle)
+}
+
 const markScrolled = () => header.classList.toggle('scrolled', scrollY > 0)
 markScrolled()
 addEventListener('scroll', markScrolled, { passive: true })
@@ -44,7 +58,7 @@ const prompts = {
   partner: ['Partner with us', 'Tell us what you make or which line you run, and the kind of partnership you have in mind. A datasheet or a photo of the shop floor helps.'],
   careers: ['Join the studio', 'Send a short note about what you’d like to work on and a photo of something you’ve built.'],
   visit: ['Visit the workshop', 'Tell us when you’d like to come by and what you’re working on. The lab is open Monday to Saturday.'],
-  general: ['Get in touch', 'Have a question, a partnership in mind or a problem on your factory floor? Write to the studio.'],
+  general: ['Get in touch', 'Write to the studio with a question, a partnership idea or a problem on your factory floor.'],
 }
 const dialog = document.querySelector('dialog')
 const copy = dialog.querySelector('.copy')

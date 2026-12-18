@@ -2,10 +2,6 @@
    Page rhythm: paper hero, paper-2 profiles, paper package, ink term
    sheet, paper programme, orange after/apply, blue FAQ, ink close. */
 
-.offer-hero, .fit, .package, .weeks, .after, .apply, .closing { --rule: rgb(17 17 17 / .22) }
-.band-ink, .band-blue { --rule: rgb(255 255 255 / .28) }
-.band-orange { --rule: rgb(17 17 17 / .3) }
-
 /* Phase colours, shared by the hero ruler and the programme track. */
 .ruler-phases li:nth-child(1), .phase:nth-child(1) { --c: var(--orange); --on: var(--ink) }
 .ruler-phases li:nth-child(2), .phase:nth-child(2) { --c: var(--blue); --on: var(--paper) }
@@ -37,8 +33,8 @@
 }
 .poster span { display: block; white-space: nowrap; width: max-content; letter-spacing: -.01em }
 .poster span:nth-child(1) { font-size: calc(100cqw / 5.75) }
-.poster span:nth-child(2) { font-size: calc(100cqw / 5.15); margin-top: .02em }
-.poster span:nth-child(3) { font-size: calc(100cqw / 6.335); margin-top: .035em }
+.poster span:nth-child(2) { font-size: calc(100cqw / 5.15); margin-top: .07em }
+.poster span:nth-child(3) { font-size: calc(100cqw / 6.335); margin-top: .09em }
 
 /* 16-week ruler: numbered ticks over four phase segments (3/5/5/3). */
 .ruler { margin-top: 2.6vw }
@@ -226,6 +222,20 @@
 }
 @keyframes sweep { from { clip-path: inset(0 100% 0 0) } }
 
+/* Below 1180px the four columns get too narrow for the checklists, so
+   the track turns vertical: each phase's weeks run down the left. */
+@media (max-width: 1180px) {
+  .track { grid-template-columns: 1fr; border: 0; border-top: 1px solid var(--rule) }
+  .phase { display: grid; grid-template-columns: 76px 1fr }
+  .phase-bar { flex-direction: column; height: auto; min-height: 0 }
+  .phase-bar span { flex: 1; min-height: 44px; border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 38%, transparent); padding: .8em .7em }
+  .phase-bar span:first-child { border-top: 0 }
+  .phase-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; align-content: start; padding: 26px 0 40px 4vw; border-left: 0; border-bottom: 1px solid var(--rule) }
+  .phase-body > * { grid-column: 1 }
+  .phase-body .checklist { grid-column: 2; grid-row: 1 / 5; margin-top: 0; align-self: start }
+  .phase h3 { max-width: none }
+}
+
 @media (max-width: 1020px) {
   .head { margin-bottom: 48px }
   .head .label, .head .sample { margin-bottom: 18px }
@@ -244,16 +254,6 @@
   .sheet .key td { padding-block: 26px }
   .sheet .key th { padding-top: calc(26px + .42em) }
 
-  /* The track turns vertical: each phase's weeks run down the left. */
-  .track { grid-template-columns: 1fr; border: 0; border-top: 1px solid var(--rule) }
-  .phase { display: grid; grid-template-columns: 76px 1fr }
-  .phase-bar { flex-direction: column; height: auto; min-height: 0 }
-  .phase-bar span { flex: 1; min-height: 44px; border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 38%, transparent); padding: .8em .7em }
-  .phase-bar span:first-child { border-top: 0 }
-  .phase-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; align-content: start; padding: 26px 0 40px 4vw; border-left: 0; border-bottom: 1px solid var(--rule) }
-  .phase-body > * { grid-column: 1 }
-  .phase-body .checklist { grid-column: 2; grid-row: 1 / 5; margin-top: 0; align-self: start }
-  .phase h3 { max-width: none }
 
   .after h2 { font-size: 4.4vw }
   .after-copy p:not(.sample) { font-size: 2.7vw }

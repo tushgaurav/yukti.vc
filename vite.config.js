@@ -31,6 +31,7 @@ function partials() {
 }
 
 export default defineConfig({
+  appType: 'mpa',
   plugins: [partials()],
   build: {
     rollupOptions: {
