@@ -10,13 +10,569 @@
     <link rel="stylesheet" href="/src/base.css">
     <link rel="stylesheet" href="/src/pages/partners.css">
     <script type="module" src="/src/site.js"></script>
+    <script type="module" src="/src/pages/partners.js"></script>
   </head>
   <body id="top">
     <!-- @include symbols -->
     <!-- @include header -->
     <main id="main">
-      <section class="section" aria-labelledby="page-title">
-        <h1 id="page-title" class="display">partners</h1>
+      <section class="p-hero" aria-labelledby="page-title">
+        <div class="p-hero-top">
+          <h1 id="page-title" class="label">Partners and perks</h1>
+          <p class="sample">Sample partners</p>
+        </div>
+        <p class="p-poster">
+          <span><span>Perks for</span> <span>people</span></span>
+          <span><span>building</span> <span>robots</span></span>
+        </p>
+        <div class="p-hero-foot">
+          <div class="p-total">
+            <p class="p-total-figure"><span aria-hidden="true">₹1&nbsp;Cr+</span><span class="visually-hidden">More than ₹1 crore</span></p>
+            <p class="mono">In sample perks for each studio company</p>
+          </div>
+          <div class="p-hero-intro">
+            <p>Studio founders claim credits, discounts and hardware loans from AI and robotics companies, and those companies meet teams building on their products from the first test rig.</p>
+            <div class="p-hero-actions">
+              <a class="action" href="mailto:capital@yukti.vc?subject=Partnership" data-contact="partner">Partner with us<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="action ghost" href="#perks">Browse the perks<svg aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="p-strip marquee" aria-hidden="true">
+        <ul>
+          <li>Halvari Compute</li><li>Charkha Motion</li><li>Hexwright Simulation</li><li>Haldiwal PCB Works</li><li>Tessarine Labs</li><li>Dhurikar Drives</li><li>Fretline CAD</li><li>Ghanshala Precision</li><li>Bindumark Annotation</li><li>Pinchwell Grippers</li><li>Tracemoor</li><li>Parat Additive</li><li>Ostrel Inference</li><li>Drishtika Sensing</li><li>Kalpix Telemetry</li><li>Pinmandi Components</li><li>Orivane Edge</li><li>Tandaway Freight</li><li>Sethi Kurian Legal</li><li>Rojmel &amp; Co.</li><li>Kavachpoint Insurance</li><li>Rokad Bank</li>
+        </ul>
+        <ul>
+          <li>Halvari Compute</li><li>Charkha Motion</li><li>Hexwright Simulation</li><li>Haldiwal PCB Works</li><li>Tessarine Labs</li><li>Dhurikar Drives</li><li>Fretline CAD</li><li>Ghanshala Precision</li><li>Bindumark Annotation</li><li>Pinchwell Grippers</li><li>Tracemoor</li><li>Parat Additive</li><li>Ostrel Inference</li><li>Drishtika Sensing</li><li>Kalpix Telemetry</li><li>Pinmandi Components</li><li>Orivane Edge</li><li>Tandaway Freight</li><li>Sethi Kurian Legal</li><li>Rojmel &amp; Co.</li><li>Kavachpoint Insurance</li><li>Rokad Bank</li>
+        </ul>
+      </div>
+
+      <section id="perks" class="section perks" aria-labelledby="perks-title">
+        <div class="perks-head">
+          <p class="label">Perk directory</p>
+          <p class="sample">Sample partners</p>
+          <h2 id="perks-title">Perks for studio companies</h2>
+          <p class="perks-lede">Every company the studio co-founds can claim these. Each perk has a page in the perks handbook with its terms and the partner’s contact.</p>
+        </div>
+
+        <div class="perk-filter" hidden>
+          <div class="chips" role="group" aria-label="Filter perks by category">
+            <button type="button" aria-pressed="true" data-filter="all">All <span class="n"></span></button>
+            <button type="button" aria-pressed="false" data-filter="compute">Models &amp; compute <span class="n"></span></button>
+            <button type="button" aria-pressed="false" data-filter="hardware">Robot hardware <span class="n"></span></button>
+            <button type="button" aria-pressed="false" data-filter="software">Simulation &amp; software <span class="n"></span></button>
+            <button type="button" aria-pressed="false" data-filter="make">Make &amp; ship <span class="n"></span></button>
+            <button type="button" aria-pressed="false" data-filter="services">Company services <span class="n"></span></button>
+          </div>
+          <p class="perk-status mono" role="status"></p>
+        </div>
+
+        <ol class="perk-list">
+          <li data-category="compute">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°01</span>
+                <span class="perk-name">Halvari Compute<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">₹25 lakh in GPU credits<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹25L</span>
+                <span class="perk-cat">Models &amp; compute</span>
+              </summary>
+              <div class="perk-body">
+                <p>Train and fine-tune vision models on hosted GPUs in an Indian data centre, so factory images never leave the country.</p>
+                <p class="perk-claim"><span>How to claim</span> Ask Leela for the referral code.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="compute">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°02</span>
+                <span class="perk-name">Tessarine Labs<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">$10,000 in model API credits<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">$10k</span>
+                <span class="perk-cat">Models &amp; compute</span>
+              </summary>
+              <div class="perk-body">
+                <p>Hosted language and vision models for jobs like reading paper work orders or the dial on an analogue gauge.</p>
+                <p class="perk-claim"><span>How to claim</span> Code in the perks handbook.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="compute">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°03</span>
+                <span class="perk-name">Bindumark Annotation<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">₹6 lakh in data labelling<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹6L</span>
+                <span class="perk-cat">Models &amp; compute</span>
+              </summary>
+              <div class="perk-body">
+                <p>Bounding boxes and defect masks on your line images, with a second reviewer checking each label before the batch comes back.</p>
+                <p class="perk-claim"><span>How to claim</span> Leela sets up your first batch with them.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="compute">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°04</span>
+                <span class="perk-name">Ostrel Inference<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">$5,000 in inference hosting<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">$5k</span>
+                <span class="perk-cat">Models &amp; compute</span>
+              </summary>
+              <div class="perk-body">
+                <p>Serve models behind an API while you wait for edge hardware, with logs of every prediction for the pilot review.</p>
+                <p class="perk-claim"><span>How to claim</span> Code in the perks handbook.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="hardware">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°05</span>
+                <span class="perk-name">Charkha Motion<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">A cobot arm on loan for six months<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">6 months</span>
+                <span class="perk-cat">Robot hardware</span>
+              </summary>
+              <div class="perk-body">
+                <p>A 6&nbsp;kg payload arm with a teach pendant, delivered to the Sector 63 lab and serviced by their technician.</p>
+                <p class="perk-claim"><span>How to claim</span> Kabir books the arm into the lab.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="hardware">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°06</span>
+                <span class="perk-name">Dhurikar Drives<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">35% off servo actuators<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">35% off</span>
+                <span class="perk-cat">Robot hardware</span>
+              </summary>
+              <div class="perk-body">
+                <p>Covers BLDC servos and strain-wave gearboxes, up to ₹4 lakh in savings per company.</p>
+                <p class="perk-claim"><span>How to claim</span> Quote the studio code on your order.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="hardware">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°07</span>
+                <span class="perk-name">Pinchwell Grippers<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Free gripper evaluation kit<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">Free</span>
+                <span class="perk-cat">Robot hardware</span>
+              </summary>
+              <div class="perk-body">
+                <p>A two-finger electric gripper with spare fingertips and a flange to fit your arm, yours to keep after the pilot.</p>
+                <p class="perk-claim"><span>How to claim</span> Kabir requests the kit after your first rig review.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="hardware">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°08</span>
+                <span class="perk-name">Drishtika Sensing<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">40% off depth cameras<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">40% off</span>
+                <span class="perk-cat">Robot hardware</span>
+              </summary>
+              <div class="perk-body">
+                <p>Stereo depth and line-scan cameras with M12 connectors, plus a day with their optics engineer on glare from machined steel.</p>
+                <p class="perk-claim"><span>How to claim</span> Quote the studio code on your order.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="hardware">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°09</span>
+                <span class="perk-name">Orivane Edge<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Ten edge AI boards for your pilot<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">10 boards</span>
+                <span class="perk-cat">Robot hardware</span>
+              </summary>
+              <div class="perk-body">
+                <p>Fanless boards with an onboard neural accelerator, rated to 60&nbsp;°C for a hot shop floor in May.</p>
+                <p class="perk-claim"><span>How to claim</span> Ask Leela. Boards ship to the Sector 63 lab.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="software">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°10</span>
+                <span class="perk-name">Hexwright Simulation<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">$15,000 in simulation licences<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">$15k</span>
+                <span class="perk-cat">Simulation &amp; software</span>
+              </summary>
+              <div class="perk-body">
+                <p>Three seats of a contact-rich physics simulator, so you can test grasps and conveyor timing before you cut metal.</p>
+                <p class="perk-claim"><span>How to claim</span> Ask Kabir for a licence key.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="software">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°11</span>
+                <span class="perk-name">Fretline CAD<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Five CAD/CAM seats for a year<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">5 seats</span>
+                <span class="perk-cat">Simulation &amp; software</span>
+              </summary>
+              <div class="perk-body">
+                <p>Parametric CAD with CAM toolpaths, so the bracket you model in the morning can be on a CNC bed by evening.</p>
+                <p class="perk-claim"><span>How to claim</span> Kabir assigns seats in your first week.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="software">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°12</span>
+                <span class="perk-name">Tracemoor<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">PCB design suite free for a year<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">Free</span>
+                <span class="perk-cat">Simulation &amp; software</span>
+              </summary>
+              <div class="perk-body">
+                <p>Schematic and layout tools with a parts library showing Noida distributor stock, so you only place parts you can buy.</p>
+                <p class="perk-claim"><span>How to claim</span> Sign up with the code in the handbook.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="software">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°13</span>
+                <span class="perk-name">Kalpix Telemetry<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">$6,000 in fleet monitoring<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">$6k</span>
+                <span class="perk-cat">Simulation &amp; software</span>
+              </summary>
+              <div class="perk-body">
+                <p>Logs motor current and fault codes from each unit in a pilot, and texts the night-shift supervisor when one stops.</p>
+                <p class="perk-claim"><span>How to claim</span> Ask Leela once your pilot date is set.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="make">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°14</span>
+                <span class="perk-name">Haldiwal PCB Works<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">₹3 lakh in PCB fab and assembly<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹3L</span>
+                <span class="perk-cat">Make &amp; ship</span>
+              </summary>
+              <div class="perk-body">
+                <p>Four-layer boards made and assembled in Greater Noida, with a five-day turn on prototype runs under 50 boards.</p>
+                <p class="perk-claim"><span>How to claim</span> Upload Gerbers with the studio code.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="make">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°15</span>
+                <span class="perk-name">Ghanshala Precision<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">20% off sheet metal and CNC<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">20% off</span>
+                <span class="perk-cat">Make &amp; ship</span>
+              </summary>
+              <div class="perk-body">
+                <p>Laser-cut sheet metal and five-axis machining, with a priority slot when a bracket cracks the night before a pilot.</p>
+                <p class="perk-claim"><span>How to claim</span> Send drawings through the studio account.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="make">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°16</span>
+                <span class="perk-name">Parat Additive<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">₹1.5 lakh in 3D printing<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹1.5L</span>
+                <span class="perk-cat">Make &amp; ship</span>
+              </summary>
+              <div class="perk-body">
+                <p>Nylon and carbon-fibre prints for gripper fingers and jigs, ready next morning if you upload by 6&nbsp;pm.</p>
+                <p class="perk-claim"><span>How to claim</span> Upload files with the studio code.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="make">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°17</span>
+                <span class="perk-name">Pinmandi Components<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Trade prices from ten pieces<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">Trade rates</span>
+                <span class="perk-cat">Make &amp; ship</span>
+              </summary>
+              <div class="perk-body">
+                <p>Connectors and motor drivers at trade rates from ten pieces, held at their Noida counter for same-day pickup.</p>
+                <p class="perk-claim"><span>How to claim</span> Give the studio account number at the counter.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="make">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°18</span>
+                <span class="perk-name">Tandaway Freight<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">₹1 lakh in freight credits<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹1L</span>
+                <span class="perk-cat">Make &amp; ship</span>
+              </summary>
+              <div class="perk-body">
+                <p>Road and air freight for robot cells and spares, with a tilt indicator on every crate headed to a pilot site.</p>
+                <p class="perk-claim"><span>How to claim</span> Mira books it before your pilot ships.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="services">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°19</span>
+                <span class="perk-name">Sethi Kurian Legal<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Free incorporation and first patent filing<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">Free</span>
+                <span class="perk-cat">Company services</span>
+              </summary>
+              <div class="perk-body">
+                <p>Incorporation and one provisional patent, drafted by a patent agent who trained as a mechanical engineer.</p>
+                <p class="perk-claim"><span>How to claim</span> Mira makes the intro once you sign.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="services">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°20</span>
+                <span class="perk-name">Rojmel &amp; Co.<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">A year of bookkeeping and GST filing<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">12 months</span>
+                <span class="perk-cat">Company services</span>
+              </summary>
+              <div class="perk-body">
+                <p>Monthly books and GST returns, with accounts kept ready for the day an investor asks to see them.</p>
+                <p class="perk-claim"><span>How to claim</span> Mira makes the intro in your first week.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="services">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°21</span>
+                <span class="perk-name">Kavachpoint Insurance<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">30% off pilot liability cover<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">30% off</span>
+                <span class="perk-cat">Company services</span>
+              </summary>
+              <div class="perk-body">
+                <p>Equipment and third-party cover while your robot runs on a customer’s line, the policy a safety officer asks to see first.</p>
+                <p class="perk-claim"><span>How to claim</span> Mira arranges cover before the pilot starts.</p>
+              </div>
+            </details>
+          </li>
+          <li data-category="services">
+            <details class="perk">
+              <summary>
+                <span class="perk-no" aria-hidden="true">N°22</span>
+                <span class="perk-name">Rokad Bank<span class="visually-hidden">:</span></span>
+                <span class="perk-offer">Fee-free current account for two years<span class="visually-hidden">,</span></span>
+                <span class="perk-value" aria-hidden="true">₹0 fees</span>
+                <span class="perk-cat">Company services</span>
+              </summary>
+              <div class="perk-body">
+                <p>No minimum balance for two years, and low-fee payments when you import a motor from an overseas supplier.</p>
+                <p class="perk-claim"><span>How to claim</span> Apply with the studio referral link.</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <section id="claim" class="section claim" aria-labelledby="claim-title">
+        <div class="claim-head">
+          <p class="label">For founders</p>
+          <h2 id="claim-title">How to claim a perk</h2>
+        </div>
+        <ol class="claim-steps">
+          <li>
+            <span class="claim-no" aria-hidden="true">1</span>
+            <h3>Join the studio</h3>
+            <p>Perks open the week your company joins and stay with it after the 16 weeks on the bench.</p>
+          </li>
+          <li>
+            <span class="claim-no" aria-hidden="true">2</span>
+            <h3>Open the perks handbook</h3>
+            <p>Each perk has one page with the terms and the partner’s contact.</p>
+          </li>
+          <li>
+            <span class="claim-no" aria-hidden="true">3</span>
+            <h3>Claim with a studio referral</h3>
+            <p>Ask the studio lead named on the perk, and they send the referral to the partner.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="companies" class="section companies band-blue" aria-labelledby="companies-title">
+        <p class="label">For companies</p>
+        <div class="companies-head">
+          <h2 id="companies-title" class="display"><span>Partner with a</span> <span>robotics studio</span> <span>in Noida</span></h2>
+          <p>Studio founders buy motors, cameras, compute and machining, and they need factories that will let a prototype run a full shift. If you make what they build with, or run a line they could test on, pick one of the four formats below.</p>
+        </div>
+        <ol class="formats">
+          <li>
+            <span class="format-no mono" aria-hidden="true">01</span>
+            <div class="format-intro">
+              <h3>Perk partner</h3>
+              <p>Offer credits, discounts or loan units to every company the studio co-founds.</p>
+            </div>
+            <dl class="spec">
+              <div><dt>You give</dt><dd>A perk with written terms and a contact who replies to founders.</dd></div>
+              <div><dt>You get</dt><dd>A listing in the perks handbook and an intro to each new founder in their first week.</dd></div>
+            </dl>
+          </li>
+          <li>
+            <span class="format-no mono" aria-hidden="true">02</span>
+            <div class="format-intro">
+              <h3>Pilot partner</h3>
+              <p>Factories and OEMs in the Noida corridor that let a prototype run on a working line.</p>
+            </div>
+            <dl class="spec">
+              <div><dt>You give</dt><dd>Floor space, a supervisor’s time and 4 to 6 weeks on one task that slows your line.</dd></div>
+              <div><dt>You get</dt><dd>A machine built around your bottleneck, the pilot data and first call on the early units.</dd></div>
+            </dl>
+          </li>
+          <li>
+            <span class="format-no mono" aria-hidden="true">03</span>
+            <div class="format-intro">
+              <h3>Technology partner</h3>
+              <p>Robot, component and AI companies whose products our founders build on.</p>
+            </div>
+            <dl class="spec">
+              <div><dt>You give</dt><dd>Engineering samples, full documentation and an engineer who answers integration questions.</dd></div>
+              <div><dt>You get</dt><dd>Feedback from teams running your product on a shop floor, and a chance to co-develop the integrations they need.</dd></div>
+            </dl>
+          </li>
+          <li>
+            <span class="format-no mono" aria-hidden="true">04</span>
+            <div class="format-intro">
+              <h3>Research partner</h3>
+              <p>Labs that want their results tested on a factory floor.</p>
+            </div>
+            <dl class="spec">
+              <div><dt>You give</dt><dd>A model or method you want to see under real conditions, and a researcher’s time during the trial.</dd></div>
+              <div><dt>You get</dt><dd>A test on a live line, the raw data from it and a joint write-up if you want one.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </section>
+
+      <section id="why" class="section why band-ink" aria-labelledby="why-title">
+        <div class="why-head">
+          <p class="label">Why partner</p>
+          <h2 id="why-title">What partners get from the studio</h2>
+        </div>
+        <ol class="reasons">
+          <li>
+            <span class="reason-no" aria-hidden="true">1</span>
+            <h3>Early access to builders</h3>
+            <p>You meet founders while they are still picking parts, before they freeze the bill of materials.</p>
+          </li>
+          <li>
+            <span class="reason-no" aria-hidden="true">2</span>
+            <h3>Field data from real lines</h3>
+            <p>With the founder’s agreement, you get pilot logs showing how your part held up shift by shift, including every stoppage.</p>
+          </li>
+          <li>
+            <span class="reason-no" aria-hidden="true">3</span>
+            <h3>A bench in Noida</h3>
+            <p>Visiting engineers can book a bench in our Sector 63 lab, a short drive from the factories along the expressway.</p>
+          </li>
+          <li>
+            <span class="reason-no" aria-hidden="true">4</span>
+            <h3>Same-week failure reports</h3>
+            <p>When your part fails on a test rig, Kabir’s team tells you that week, with photos and the load it saw.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="process" class="section process-rail" aria-labelledby="process-title">
+        <div class="rail-head">
+          <p class="label">Process</p>
+          <h2 id="process-title">How partnering works</h2>
+        </div>
+        <div class="rail">
+          <ol>
+            <li>
+              <span class="rail-no mono" aria-hidden="true">01</span>
+              <h3>Intro call</h3>
+              <p>A 30-minute call with Mira about your product or your line, and which founders it suits.</p>
+            </li>
+            <li>
+              <span class="rail-no mono" aria-hidden="true">02</span>
+              <h3>Pick a format</h3>
+              <p>Choose perk, pilot, technology or research, and agree the terms on a single page.</p>
+            </li>
+            <li>
+              <span class="rail-no mono" aria-hidden="true">03</span>
+              <h3>Launch with the next founders</h3>
+              <p>Your offer goes into the perks handbook, and the next companies to join the studio hear about it in their first week.</p>
+            </li>
+          </ol>
+          <svg class="rail-end" aria-hidden="true"><use href="#right"/></svg>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq" aria-labelledby="faq-title">
+        <div class="faq-head">
+          <p class="label">FAQ</p>
+          <h2 id="faq-title">Questions from founders and partners</h2>
+        </div>
+        <div>
+          <details>
+            <summary>Who can claim perks?</summary>
+            <p>Any company the studio co-founds, from the week it joins. While we are still talking, you can ask which perks would suit your build.</p>
+          </details>
+          <details>
+            <summary>Do perks expire?</summary>
+            <p>Most run for 12 months from the day you claim them. Hardware loans have a return date, and each perk’s page in the handbook lists its terms.</p>
+          </details>
+          <details>
+            <summary>Can a perk partner also invest?</summary>
+            <p>Yes, in a later round, on the same terms as other investors. A perk gives no right to invest, and founders decide who joins their cap table.</p>
+          </details>
+          <details>
+            <summary>Do you share founder data with partners?</summary>
+            <p>Partners see which company claimed their perk and nothing more. Pilot logs and designs go out only with the founder’s written approval.</p>
+          </details>
+          <details>
+            <summary>How do we become a pilot site?</summary>
+            <p>Write to us about the line and the task that slows it down. Kabir will walk the line with your supervisor and tell you whether a pilot fits.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section p-cta band-orange" aria-labelledby="cta-title">
+        <p class="label">Get in touch</p>
+        <h2 id="cta-title" class="display"><span>What do</span> <span>you make?</span></h2>
+        <div class="p-cta-foot">
+          <p>Send a short note about your product or your line and the format you have in mind. A datasheet or a photo of the shop floor helps.</p>
+          <a class="action" href="mailto:capital@yukti.vc?subject=Partnership" data-contact="partner">Partner with us<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </section>
     </main>
     <!-- @include footer -->

@@ -18,6 +18,13 @@
   font-display: swap;
   src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
 }
+/* Anton's latin file has no rupee sign; take it from latin-ext. */
+@font-face {
+  font-family: Anton;
+  font-display: swap;
+  src: url('@fontsource/anton/files/anton-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
 /* Devanagari only: Anek at 75% width, variable weight 100–800, subset to
    the About page's Devanagari text (see tools/subset-devanagari.md). */
 @font-face {
