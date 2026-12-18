@@ -1,0 +1,19 @@
+# Yukti artwork
+
+The hand and studio concept were generated with the built-in ImageGen tool and encoded locally to WebP. The workshop is an illustration of the proposed studio. It does not document a real person, lab or company. The mark and diagrams are original SVGs.
+
+## public/hand.webp
+
+Use case: ads-marketing
+Asset type: transparent foreground artwork to overlap experimental typography on the website of a robotics lab. One cinematic original photorealistic product photograph. Wide landscape 3:2 format.
+Subject: an extraordinary real articulated humanoid ROBOT HAND and wrist, entering from the right edge, reaching horizontally left to delicately pinch a single brilliant saturated transparent tangerine-orange glass cube between its index fingertip above and thumb below. The index bends into a beautiful arch. The other three mechanical fingers curl back naturally toward its palm. Five anatomically plausible fingers total. Strong clear silhouette of the precise pinch gesture, cube at far left, space between fingers, dynamic three-quarter side view. The orange cube is a perfect simple solid with crisp chamfered corners in slight perspective and luminous caustics, approximately one fifth of the whole composition's width.
+Materials: exquisite polished silver and bead-blasted machined aluminum phalanges, fine exposed knuckles, visible screws, dark understructure, tension cables, tactile ridged black fingertips. Rich electric ultramarine blue enameled outer shell plates along back of hand and forearm, several cobalt-blue cable details. Subtle warm orange reflections from cube on silver joints. The engineering detail should be beautiful, premium, credible and precise, like a real cutting-edge research prototype.
+Composition: just the hand, wrist, partial forearm and the cube. Fill the canvas large. Palm to the right, forearm exits through the RIGHT edge near the upper right, the fingertips and cube point to the LEFT. The cube and the fingertips are all fully in frame, with a little clear margin on left, bottom and top sides. Nothing clipped except the forearm at the right edge. No humans. 
+Lighting: clean bright studio softboxes, dark dramatic reflections, very sharp product focus from end to end. 
+Background: genuinely transparent isolated cutout, no backdrop, no floor, no drop shadow, no graphic design, no text, no logos, no watermarks, no extra graphics or particles.
+
+## public/workshop.webp
+
+Use case: photorealistic-natural
+Asset type: full bleed black and white editorial photograph for the studio section of a robotics company website. Landscape 3:2.
+Primary request: A beautifully composed analogue black and white documentary photo in an Indian robotics prototyping workshop. A close candid side view of a young adult Indian woman engineer wearing clear protective glasses and a dark work shirt, hair tied up loosely, leaning over an industrial collaborative robot arm on a cluttered engineer’s bench. She is intently adjusting a small cable on the unpowered wrist with her hands. The big articulated arm rises tall on the right, cylindrical sections in white and silver with contrasting dark joint disks, braided harness, exposed terminating leads. Her face is in profile on the left, looking down and to the right. A second person in a soft unfocused background at another workbench. Indian factory windows and bench shelving, scattered tools, cables, and the light falling from a high window on the machinery. Fill the frame with the things that matter. Slightly oblique camera angle, cropped at elbows, unposed and intimate, atmospheric shallow depth of field, tactile fine 35mm grain, beautifully deep blacks and luminous edge light. Fine art industrial reportage for an independent design magazine. Strictly monochrome, no graphic elements, no text, no logos, no visible branding, no render, no stock-photo smiles, no science-fiction set.
