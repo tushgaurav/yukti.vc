@@ -37,7 +37,7 @@
 
 :root {
   --paper: #f7f6ef;
-  --paper-2: #ecebe2;
+  --paper-2: #e8e6da;
   --ink: #131311;
   --orange: #ff5a1d;
   --blue: #173aed;
@@ -127,7 +127,7 @@ nav#navigation a[aria-current]::after { background: var(--orange); height: 3px }
 }
 .label, .sample { display: flex; align-items: center; gap: .82em }
 .label::before { content: ''; width: .78em; height: .78em; background: currentColor; flex-shrink: 0 }
-.sample { font-size: clamp(11px,.93vw,18px) }
+.sample { font-size: clamp(12px,.93vw,18px) }
 .sample::before { content: ''; border: 1.5px solid; width: .65em; height: .65em; transform: rotate(45deg); flex-shrink: 0 }
 .display { font-family: var(--anton); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .9 }
 

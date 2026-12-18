@@ -38,14 +38,15 @@
 }
 .lede { font-size: 2.3vw; line-height: 1.12; letter-spacing: -.052em; font-weight: 520; max-width: 21em; text-wrap: balance }
 .stamp { text-align: right; line-height: 1.6 }
-.stamp .credit { color: var(--muted); font-size: .84em; margin-top: .5em }
+.stamp .credit { color: var(--muted); font-size: max(12px, .84em); margin-top: .5em }
 
 /* The name: a lexicon entry on ink */
 .name { padding: 6.7vw var(--gutter) }
 .name-head { display: flex; flex-direction: column; gap: 1.6vw; margin-bottom: 4vw }
-.lexicon { display: grid; grid-template-columns: 41% 1fr; border-top: 3px solid var(--paper) }
+.lexicon { display: grid; grid-template-columns: 35% 1fr; border-top: 3px solid var(--paper) }
+/* Sized so the word's ink ends about 3vw short of the entry column. */
 .word {
-  font: 700 24.5vw/1 Anek, var(--anton);
+  font: 700 21.2vw/1 Anek, var(--anton);
   color: var(--orange);
   margin: .035em 0 0 .025em;
 }
@@ -71,14 +72,14 @@
 .senses li + li { margin-top: .3em }
 .senses li::before { content: counter(sense); font: 500 .8em/1.8 var(--mono); color: var(--orange) }
 .deva { font: 600 1.25em/1 Anek, Geist, sans-serif; letter-spacing: 0 }
-.name-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin: 3.2vw 0 0 41% }
+.name-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin: 3.2vw 0 0 35% }
 .name-copy p { max-width: 24em }
 dfn { font-style: normal; color: var(--orange) }
 
 /* Story: heading column + a narrow reading measure */
-.story { display: grid; grid-template-columns: 41% 1fr; align-items: start }
+.story { display: grid; grid-template-columns: 35% 1fr; align-items: start }
 .story-head { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6vw; padding-right: 4vw }
-.story-head h2 { font-size: 4.3vw; line-height: 1.02; letter-spacing: -.06em; margin-bottom: .6em }
+.story-head h2 { margin-bottom: .6em }
 .story-body { max-width: 34em; padding-top: 2.6vw }
 .story-body p + p { margin-top: 1.1em }
 .story-body p:first-child { font-size: 1.5em; line-height: 1.24; letter-spacing: -.045em; font-weight: 480 }
@@ -128,11 +129,11 @@ dfn { font-style: normal; color: var(--orange) }
 [data-clock]:not([data-live]) { font-size: .7em }
 .noida-copy {
   display: grid;
-  grid-template-columns: 41% 1fr;
+  grid-template-columns: 35% 1fr;
   align-items: start;
   padding-block: 3vw 4.6vw;
 }
-.noida-copy h2 { font-size: 3.6vw; line-height: 1.02; letter-spacing: -.06em; padding-right: 3vw }
+.noida-copy h2 { padding-right: 3vw }
 .noida-copy p { max-width: 30em; font-size: clamp(17px,1.44vw,34px); line-height: 1.32 }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule) }
 .facts li { padding: 1.4vw 2vw 0; border-left: 1px solid var(--rule) }
@@ -164,10 +165,10 @@ dfn { font-style: normal; color: var(--orange) }
   gap: 2vw;
   margin-inline: calc(var(--gutter) * -1);
   padding: 1.5vw var(--gutter) 2.2vw;
-  border-top: 1px solid var(--rule);
+  border-top: 1.5px solid var(--ink);
+  /* Opaque, so a stacked rule covers the one beneath it. */
   background: var(--paper);
 }
-.rules li:nth-child(even) { background: var(--paper-2) }
 .num { font: 400 13.4vw/.86 var(--anton); letter-spacing: -.02em; margin-left: -.02em }
 /* Title and text start below the 3.4vw strip a stacked rule leaves showing. */
 .rules h3 { font-size: 3.5vw; line-height: 1; letter-spacing: -.06em; padding-top: 2.3vw; max-width: 9em }
@@ -175,7 +176,7 @@ dfn { font-style: normal; color: var(--orange) }
 
 /* Team: a typographic table */
 .people { width: 100%; border-collapse: collapse; text-align: left }
-.people thead th { font: 500 clamp(11px,.86vw,17px)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; padding: 0 2vw .9em 0; color: var(--muted) }
+.people thead th { font: 500 clamp(12px,.86vw,17px)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; padding: 0 2vw .9em 0; color: var(--muted) }
 .people thead th:last-child, .people td:last-child { padding-right: 0 }
 .people tbody tr { border-top: 1px solid var(--rule) }
 .people tbody tr:last-child { border-bottom: 1px solid var(--rule) }
@@ -207,8 +208,8 @@ dfn { font-style: normal; color: var(--orange) }
 /* Workshop */
 .bay { position: relative; margin-bottom: 4vw }
 .bay img { width: 100%; height: auto; aspect-ratio: 2.35; object-fit: cover; object-position: 40% 46% }
-.bay figcaption { position: absolute; bottom: 16px; left: 16px; background: var(--ink); color: var(--paper); padding: 6px 10px; font-size: clamp(10px,.8vw,14px) }
-.ws-grid { display: grid; grid-template-columns: 41% 1fr; align-items: start }
+.bay figcaption { position: absolute; bottom: 16px; left: 16px; background: var(--ink); color: var(--paper); padding: 6px 10px; font-size: clamp(12px,.8vw,14px) }
+.ws-grid { display: grid; grid-template-columns: 35% 1fr; align-items: start }
 .ws-info { position: sticky; top: calc(var(--head) + 2vw); padding-right: 5vw; display: flex; flex-direction: column; align-items: flex-start }
 .ws-lede { font-size: clamp(17px,1.44vw,34px); line-height: 1.32; max-width: 22em }
 .hours { margin-block: 2.4vw 2.6vw; padding-top: 1.2vw; border-top: 1px solid var(--rule); width: 100% }
@@ -245,7 +246,7 @@ dfn { font-style: normal; color: var(--orange) }
 .rail li:nth-child(4)::before, .rail .planned::before { border-top-style: dashed }
 .rail .planned::after { background: var(--paper-2); box-shadow: inset 0 0 0 2px var(--ink) }
 .when { display: flex; align-items: center; flex-wrap: wrap; gap: .5em .8em; margin-bottom: 1.1em; min-height: 1.9em }
-.when .tag { font-size: clamp(10px,.8vw,16px); letter-spacing: .03em }
+.when .tag { font-size: clamp(12px,.8vw,16px); letter-spacing: .03em }
 .rail h3 { font-size: clamp(20px, 1.67vw, 40px); letter-spacing: -.04em; line-height: 1.1; margin-bottom: .55em }
 .rail p:last-child { color: var(--muted); max-width: 19em }
 
@@ -278,6 +279,11 @@ dfn { font-style: normal; color: var(--orange) }
   .team-note a:hover { text-decoration-thickness: 3px }
 }
 
+/* Sub-heads in the 35% column. At 800px and down they take the base h2. */
+@media (min-width: 801px) {
+  .story-head h2, .noida-copy h2 { font-size: 4.4vw; line-height: 1.02; letter-spacing: -.06em }
+}
+
 @media (min-width: 1021px) and (min-height: 700px) {
   .story-head { position: sticky; top: calc(var(--head) + 2vw) }
   .rules li { position: sticky; top: var(--head) }
@@ -299,7 +305,8 @@ dfn { font-style: normal; color: var(--orange) }
   .facts li:nth-child(2) { padding-right: 0 }
   .rules li { grid-template-columns: 22% 1fr; padding-bottom: 26px }
   .num { grid-row: 1 / 3 }
-  .rules li { align-content: start }
+  /* The numeral spans both rows; its spare height goes under the text. */
+  .rules li { align-content: start; grid-template-rows: auto 1fr }
   .rules p { grid-column: 2 }
   .rules h3 { font-size: 4.4vw; max-width: none; padding-top: .2em }
   .rules p { padding-top: .5em }
@@ -345,7 +352,7 @@ dfn { font-style: normal; color: var(--orange) }
 
   .story { display: block }
   .story-head { padding: 0; gap: 18px }
-  .story-head h2 { font-size: 9.4vw; margin-bottom: .3em }
+  .story-head h2 { margin-bottom: .3em }
   .story-body { padding-top: 36px }
   .story-body p:first-child { font-size: clamp(21px, 5.4vw, 30px) }
 
@@ -358,7 +365,7 @@ dfn { font-style: normal; color: var(--orange) }
   .plate .clock { grid-column: 1/-1; flex-direction: row; justify-content: space-between; align-items: baseline; padding-block: 5vw; border-block: 1px solid var(--rule) }
   .clock-face { font-size: 17vw }
   .noida-copy { display: block; padding-block: 8vw 10vw }
-  .noida-copy h2 { font-size: 9.4vw; padding: 0; margin-bottom: 20px }
+  .noida-copy h2 { padding: 0; margin-bottom: 20px }
   .noida-copy p { font-size: clamp(17px, 3vw, 21px) }
   .facts { grid-template-columns: 1fr }
   .facts li, .facts li:nth-child(n) { border-left: 0; padding: 24px 0 26px; margin: 0; border-top: 1px solid var(--rule) }
@@ -424,7 +431,7 @@ dfn { font-style: normal; color: var(--orange) }
   .closing .line:first-child > span:last-child { font-size: 27.56vw; margin-left: -.0098em }
   .closing .line:last-child > span:first-child { font-size: 21.91vw; margin-left: -.0098em }
   .closing .line:last-child > span:last-child { font-size: 25.37vw; margin-left: -.0186em }
-  .closing-foot { grid-template-columns: 1fr; gap: 24px; margin-top: 8vw; padding-top: 20px }
+  .closing-foot { grid-template-columns: 1fr; justify-items: start; gap: 24px; margin-top: 8vw; padding-top: 20px }
 }
 
 /* Small tablet: two-column facts and team rows */
@@ -443,5 +450,14 @@ dfn { font-style: normal; color: var(--orange) }
   .rules li { grid-template-columns: 24vw 1fr; padding-block: 20px 24px }
   .num { font-size: 23vw }
   .rules h3 { margin-bottom: 8px }
-  .closing-foot .action { justify-self: stretch }
+
+  /* Team: compact cards, with role, bio and ask set tight under the name */
+  .people tbody tr { padding-block: 16px 18px }
+  .people tbody th { font-size: 8.4vw; margin-bottom: 6px }
+  .people .role { font-size: 12px; margin-bottom: 6px }
+  .people .bio { font-size: 15px; line-height: 1.36 }
+  .ask { display: block; margin-top: 8px; padding-top: 0; border-top: 0; font-size: 15px; line-height: 1.3 }
+  .ask-label { display: inline; margin-right: .7em }
+  .ask-topic { display: inline; font-size: inherit }
+  .team-note { margin-top: 20px; font-size: 15px }
 }

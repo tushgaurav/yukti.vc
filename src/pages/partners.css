@@ -76,7 +76,7 @@
 .chips [aria-pressed=true] .n { color: var(--orange) }
 .perk-status { color: var(--muted); white-space: nowrap }
 
-.perk-list { --cols: 5% 21% minmax(0,1fr) 16% 15% 1.1em; --gap: 1.6vw; border-top: 1px solid var(--ink) }
+.perk-list { --cols: 5% 21% minmax(0,1fr) 16% 16% 1.1em; --gap: 1.6vw; border-top: 1px solid var(--ink) }
 .perk-filter:not([hidden]) + .perk-list { border-top: 0 }
 .perk-list .perk > summary {
   display: grid;
@@ -93,11 +93,12 @@
 /* The root scroll-padding clears the header; this clears the filter bar. */
 .perk > summary { scroll-margin-top: 84px }
 .perk-no, .perk-cat, .perk-claim span {
-  font: 500 clamp(11px,.82vw,16px)/1.3 var(--mono);
+  font: 500 clamp(12px,.82vw,16px)/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: .016em;
   color: var(--muted);
 }
+.perk-cat { white-space: nowrap }
 .perk-name { font-size: clamp(18px,1.5vw,34px); font-weight: 560; letter-spacing: -.042em; line-height: 1.12 }
 .perk-offer { color: var(--muted); line-height: 1.3 }
 .perk-value { font: 400 3vw/.9 var(--anton); text-transform: uppercase; letter-spacing: 0; white-space: nowrap }
@@ -110,23 +111,29 @@
 }
 .perk-body p { max-width: none; padding: 0 }
 .perk-body > p:first-child { grid-column: 2 / 4; max-width: 30em }
-.perk-body .perk-claim { grid-column: 4 / 7; line-height: 1.3 }
+.perk-body .perk-claim { grid-column: 4 / -1; line-height: 1.3 }
 .perk-claim span { display: block; margin-bottom: .55em }
 
-/* How to claim */
+/* How to claim: numeral sizes and the rule over every step follow the
+   Offer page's apply steps. The title's cap line sits on the numeral's
+   top and the copy shares the title's baseline. */
 .claim { display: grid; grid-template-columns: 35% 1fr; align-items: start; background: var(--paper-2) }
-.claim-head h2 { font-size: 4.4vw; margin-top: .5em; max-width: 6em }
+.claim-head .label { margin-bottom: 1.5vw }
+/* A sub-head beside the steps; from 800px down it takes the base h2 size. */
+@media (min-width: 801px) { .claim-head h2 { font-size: 4.4vw; max-width: 6em } }
 .claim-steps li {
   display: grid;
-  grid-template-columns: 9% 37% 1fr;
+  grid-template-columns: 6.6vw 36% 1fr;
   column-gap: 2vw;
   align-items: baseline;
-  padding-block: 1.9vw;
-  border-top: 1px solid var(--rule);
+  padding: 1.2vw 0 2.8vw;
+  border-top: 2px solid var(--ink);
 }
-.claim-steps li:first-child { border-top: 0; padding-top: 0 }
-.claim-no { font: 400 7.4vw/.8 var(--anton); color: var(--blue) }
-.claim-steps h3 { font-size: clamp(22px,2vw,46px) }
+/* The margins put the digit's ink top and the title's cap line both on the
+   padding edge (Anton digits rise .036em above a .8 line box; Geist caps
+   start .175em into a 1.05 one). */
+.claim-no { align-self: start; font: 400 10.5vw/.8 var(--anton); letter-spacing: -.02em; color: var(--blue); margin: .036em 0 0 -.015em }
+.claim-steps h3 { font-size: clamp(22px,2.1vw,50px); margin-top: -.175em }
 .claim-steps p { color: var(--muted); max-width: 24em }
 
 /* For companies */
@@ -149,22 +156,22 @@
 .format-intro p { color: var(--muted); max-width: 22em }
 .spec { grid-column: 3 / 5; display: grid; grid-template-columns: 1fr 1fr; grid-template-columns: subgrid; column-gap: 2vw }
 .spec div { border-left: 1px solid var(--rule); padding-left: 1.3vw }
-.spec dt { font: 500 clamp(11px,.82vw,16px)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .016em; color: var(--muted); margin-bottom: .7em }
+.spec dt { font: 500 clamp(12px,.82vw,16px)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .016em; color: var(--muted); margin-bottom: .7em }
 .spec dd { line-height: 1.38 }
 
-/* Why partner */
-.why-head { display: grid; grid-template-columns: 35% 1fr; align-items: start; margin-bottom: 5vw }
-.why-head .label { margin-top: .5em }
-.reasons { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule) }
-.reasons li { padding: 2.2vw 2vw .4vw 1.6vw; border-left: 1px solid var(--rule) }
-.reasons li:first-child { border-left: 0; padding-left: 0 }
-.reason-no { display: block; font: 400 15vw/.8 var(--anton); color: var(--orange); margin-bottom: 2.6vw }
-.reasons h3 { font-size: clamp(21px,1.8vw,42px); margin-bottom: .55em }
-.reasons p { color: var(--muted) }
+/* Section heads: the mono label stacks over the heading, as on the other
+   pages. */
+.why-head .label, .rail-head .label, .faq-head .label { margin-bottom: 1.5vw }
+
+/* Why partner: four reasons, not steps, so no numerals. Each one hangs
+   from a heavy orange rule; a subgrid starts every paragraph on one line. */
+.why-head { margin-bottom: 4.4vw }
+.reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2.4vw }
+.reasons li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; padding-top: 1.6vw; border-top: max(4px, .36vw) solid var(--orange) }
+.reasons h3 { font-size: clamp(24px,2.3vw,54px); margin-bottom: .6em; max-width: 8em }
+.reasons p { color: var(--muted); max-width: 22em }
 
 /* How partnering works: three stops on a rail */
-.rail-head { display: grid; grid-template-columns: 35% 1fr; align-items: start }
-.rail-head .label { margin-top: .5em }
 .rail { position: relative; margin-top: 5.4vw }
 .rail ol { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3vw; border-top: 1.5px solid var(--ink) }
 .rail li { position: relative; padding: 2.6vw 2vw 0 0 }
@@ -186,7 +193,7 @@
 
 /* FAQ */
 .faq { margin-inline: var(--gutter); padding-inline: 0; border-top: 1px solid var(--rule) }
-.faq-head h2 { font-size: 3.6vw; margin-top: .55em; max-width: 7em }
+.faq-head { padding-right: 3vw }
 
 /* Closing call to action */
 .p-cta h2 { font-size: 12.35vw; line-height: .86; white-space: nowrap; margin: 2.2vw 0 3vw -.3vw }
@@ -211,31 +218,38 @@
   .chips { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter) }
   .p-hero-foot { grid-template-columns: 54% 1fr }
   .p-total-figure { font-size: 21vw }
-  .perk-list { --cols: 6% 25% minmax(0,1fr) 18% 0 1.1em }
-  .perk-cat { display: none }
+  /* The category drops out of view but stays in the summary's name. */
+  .perk-list { --cols: 6% 25% minmax(0,1fr) 18% 1.1em }
+  .perk-cat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
   .perk-list .perk > summary { padding-block: 16px }
   .perk-body { padding-bottom: 24px }
   .claim { grid-template-columns: 30% 1fr }
-  .claim-steps li { grid-template-columns: 10% 1fr; row-gap: 8px }
-  .claim-steps p { grid-column: 2 }
-  .claim-steps li { padding-block: 24px }
+  .claim-head .label { margin-bottom: 18px }
+  /* Title and copy stack beside the numeral; the empty last row takes up
+     the numeral's extra height so the copy stays under the title. */
+  .claim-steps li { grid-template-columns: 9vw 1fr; grid-template-rows: auto auto 1fr; align-items: start; row-gap: 8px; padding-block: 14px 28px }
+  .claim-no { grid-row: 1 / 4; font-size: 13vw }
+  .claim-steps h3, .claim-steps p { grid-column: 2 }
   .companies-head { display: block }
   .companies-head p { max-width: 30em; margin: 3.4vw 0 0 35% }
   .formats li { grid-template-columns: 7% 1fr 1fr; row-gap: 22px; padding-block: 30px }
   .format-intro { grid-column: 2 / 4 }
   .spec { grid-column: 2 / 4 }
   .spec div:first-child { border-left: 0; padding-left: 0 }
-  .reasons { grid-template-columns: 1fr 1fr }
-  .reasons li { padding: 30px 3vw 34px 0; border-left: 0 }
-  .reasons li:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 3vw }
-  .reasons li:nth-child(n+3) { border-top: 1px solid var(--rule) }
-  .reason-no { font-size: 18vw }
-  .rail-head, .why-head { grid-template-columns: 25% 1fr }
-  .faq-head h2 { font-size: 4.2vw }
+  .why-head .label, .rail-head .label, .faq-head .label { margin-bottom: 18px }
+  .why-head { margin-bottom: 48px }
+  .reasons { grid-template-columns: 1fr 1fr; gap: 48px 4vw }
+  .reasons li { padding-top: 20px }
 }
 @media (max-width: 800px) {
   .p-hero { padding-top: 22px }
-  .p-poster { font-size: 13.55vw; margin-top: 4vw }
+  /* Poster lines run edge to edge: each line has its own size, fitted by
+     measuring its rendered width in Chromium against the 90vw measure.
+     The em margins pull the first letter's side bearing onto the gutter. */
+  .p-poster { margin: 4vw 0 0 }
+  .p-poster > span, .p-poster > span + span { transform: none; letter-spacing: -.01em }
+  .p-poster > span:first-child { font-size: 13.67vw; margin-left: -.0381em }
+  .p-poster > span:last-child { font-size: 14.71vw; margin-left: -.0381em }
   .p-hero-foot { display: block; margin-top: 6vw }
   .p-total { margin-inline: calc(-1 * var(--gutter)); padding: 5vw var(--gutter) 4.4vw; gap: 4vw }
   .p-total-figure { font-size: 40vw; margin-left: -.04em }
@@ -259,57 +273,75 @@
   }
   .perk-list .perk > summary::after { grid-area: icon; justify-self: end; width: 16px; height: 16px }
   .perk-no { grid-area: no }
-  .perk-cat { display: block; grid-area: cat }
+  .perk-cat { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-area: cat }
   .perk-name { grid-area: name; margin-top: 4px }
   .perk-offer { grid-area: offer; font-size: 16px; padding-right: 8px }
   .perk-value { grid-area: value; align-self: center; justify-self: end; font-size: 6vw; padding-left: 8px }
   .perk-body { display: block; margin: 0; padding: 0 0 24px }
   .perk-body .perk-claim { margin-top: 16px }
   .claim { display: block }
-  .claim-head h2 { font-size: 12vw; max-width: none; margin-bottom: 28px }
-  .claim-steps li { grid-template-columns: 17vw 1fr; column-gap: 4vw }
-  .claim-no { font-size: 17vw }
+  .claim-head { margin-bottom: 40px }
+  .claim-steps li { grid-template-columns: 22% 1fr; column-gap: 0; row-gap: 10px; padding-block: 18px 28px }
+  .claim-no { font-size: 22vw }
+  .claim-steps h3 { font-size: clamp(24px, 6vw, 34px) }
+  .claim-steps p { font-size: 16px }
   .companies-head { margin-top: 7vw }
   .companies-head h2 { font-size: 14.4vw; margin-left: -.5vw }
   .companies-head p { margin: 26px 0 0; font-size: clamp(17px, 3vw, 22px) }
   .formats { margin-top: 42px }
   .formats li { grid-template-columns: 9% 1fr 1fr }
   .spec div { padding-left: 3vw }
-  .why-head, .rail-head { display: block; margin-bottom: 0 }
-  .why-head h2, .rail-head h2 { margin-top: 24px }
-  .reasons { margin-top: 40px }
-  .reason-no { font-size: 24vw; margin-bottom: 18px }
+  .why-head { margin-bottom: 40px }
+  .reasons { gap: 40px 5vw }
+  .reasons h3 { font-size: clamp(22px, 4.4vw, 30px) }
   .rail { margin-top: 44px }
   .rail ol { column-gap: 4vw }
   .rail li { padding: 28px 0 0 }
   .rail-no { margin-bottom: .8em }
   .faq { margin-inline: var(--gutter) }
-  .faq-head h2 { font-size: 10vw; max-width: 9em }
-  .p-cta h2 { font-size: 21.4vw; line-height: 1; margin-block: 24px 32px; white-space: normal }
-  .p-cta h2 span { display: block; white-space: nowrap }
+  .faq-head { padding-right: 0 }
+  .p-cta h2 { margin: 24px 0 32px; white-space: normal }
+  .p-cta h2 span { display: block; width: max-content; white-space: nowrap; letter-spacing: -.01em }
+  .p-cta h2 span:first-child { font-size: 28.01vw; line-height: .9; margin-left: -.0132em }
+  .p-cta h2 span:last-child { font-size: 21.65vw; line-height: .9; margin-left: -.0049em; margin-top: .06em }
   .p-cta-foot { flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 22px }
   .p-cta-foot p { font-size: clamp(17px, 3vw, 22px) }
 }
 @media (max-width: 540px) {
-  .p-poster { font-size: 23.4vw; line-height: .9; margin-top: 18px }
-  .p-poster > span + span { transform: none }
-  .p-poster > span > span { display: block }
+  /* Four poster lines, each fitted like the two above. */
+  .p-poster { line-height: .9; margin-top: 18px }
+  .p-poster > span:nth-child(n) { margin: 0 }
+  .p-poster > span > span { display: block; width: max-content; letter-spacing: -.01em }
+  .p-poster > span:first-child > span:first-child { font-size: 23.9vw; margin-left: -.0381em }
+  .p-poster > span:first-child > span:last-child { font-size: 35.21vw; margin-left: -.0381em }
+  .p-poster > span:last-child > span:first-child { font-size: 28.44vw; margin-left: -.0381em }
+  .p-poster > span:last-child > span:last-child { font-size: 33.47vw; margin-left: -.0381em }
   .p-total-figure { font-size: 40.5vw }
   .p-hero-intro { display: flex; align-items: stretch }
   .p-hero-actions .action { width: 100% }
   .p-strip li { font-size: 9vw }
-  .perk-value { font-size: 8.6vw }
-  .claim-steps li { grid-template-columns: 19vw 1fr }
-  .claim-no { font-size: 22vw }
+  /* Compact directory rows: name over offer, value and toggle on the right.
+     The number and category leave the view; the category is still read
+     out with the summary. */
+  .perk-list .perk > summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "name value icon" "offer value icon";
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 14px 0;
+  }
+  .perk-list .perk > summary::after { align-self: center }
+  .perk-no, .perk-cat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; grid-area: auto }
+  .perk-name { margin-top: 0 }
+  .perk-offer { padding-right: 0 }
+  .perk-value { font-size: 7.4vw; padding-left: 0 }
   .formats li { display: block }
   .format-no { display: block; margin-bottom: 14px }
   .spec { display: block; margin-top: 22px }
   .spec div, .spec div:first-child { border-left: 0; padding: 14px 0 0; border-top: 1px solid var(--rule) }
   .spec div + div { margin-top: 16px }
-  .reasons { grid-template-columns: 1fr }
-  .reasons li, .reasons li:nth-child(even) { display: grid; grid-template-columns: 22vw 1fr; column-gap: 4vw; padding: 26px 0; border-left: 0 }
-  .reasons li:nth-child(n+2) { border-top: 1px solid var(--rule) }
-  .reason-no { grid-row: 1 / 3; font-size: 25vw; margin: 0 }
+  .reasons { grid-template-columns: 1fr; row-gap: 32px }
+  .reasons h3 { max-width: none }
   .rail { margin: 40px 0 0 6px }
   .rail ol { display: block; border-top: 0; border-left: 1.5px solid var(--ink); padding-bottom: 4px }
   .rail li { padding: 0 0 36px 30px }

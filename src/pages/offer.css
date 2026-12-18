@@ -41,7 +41,7 @@
 .ruler-weeks {
   display: grid;
   grid-template-columns: repeat(16, 1fr);
-  font: 500 clamp(10px, .74vw, 15px)/1 var(--mono);
+  font: 500 clamp(12px, .74vw, 15px)/1 var(--mono);
   letter-spacing: 0;
   box-shadow: inset -1px 0 var(--ink);
 }
@@ -52,7 +52,7 @@
 .ruler-phases li {
   background: var(--c);
   color: var(--on);
-  font: 500 clamp(10px, .8vw, 16px)/1.2 var(--mono);
+  font: 500 clamp(12px, .8vw, 16px)/1.2 var(--mono);
   text-transform: uppercase;
   letter-spacing: .016em;
   padding: .95em .62em;
@@ -111,7 +111,7 @@
 .terms-sheet .head { margin-bottom: 3.2vw }
 .sheet { width: 100%; border-collapse: collapse; text-align: left }
 .sheet thead th {
-  font: 500 clamp(11px, .9vw, 18px)/1.3 var(--mono);
+  font: 500 clamp(12px, .9vw, 18px)/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: .016em;
   color: var(--muted);
@@ -137,21 +137,22 @@
 .sheet .key td:last-child { padding-top: calc(1.9vw + .2em) }
 .disclaimer { margin-top: 1.8vw; color: var(--muted); max-width: 46em }
 
-/* The 16 weeks: phase columns sized by their week counts */
-.track { display: grid; grid-template-columns: 3fr 5fr 5fr 3fr; border-right: 1px solid var(--rule) }
+/* The 16 weeks: four equal phase columns. The hero ruler shows the true
+   3/5/5/3 split; here each phase gets the same measure for its copy. */
+.track { display: grid; grid-template-columns: repeat(4, 1fr); border-right: 1px solid var(--rule) }
 .phase { display: flex; flex-direction: column }
 .phase-bar { display: flex; height: 4.4vw; min-height: 48px; background: var(--c); color: var(--on) }
 .phase:nth-child(4) .phase-bar { box-shadow: inset 0 0 0 1px var(--ink) }
 .phase-bar span {
   flex: 1;
-  font: 500 clamp(10px, .8vw, 16px)/1 var(--mono);
+  font: 500 clamp(12px, .8vw, 16px)/1 var(--mono);
   padding: .7em .6em;
   border-left: 1px solid color-mix(in srgb, currentColor 38%, transparent);
 }
 .phase-bar span:first-child { border-left: 0 }
 .phase-body { flex: 1; padding: 1.8vw 1.9vw 0 .9vw; border-left: 1px solid var(--rule) }
 .phase-meta { color: var(--muted) }
-.phase h3 { font-size: clamp(22px, 2.1vw, 50px); margin: .45em 0 .55em; max-width: 8em }
+.phase h3 { font-size: clamp(22px, 2.1vw, 50px); margin: .45em 0 .55em }
 .phase-body > p:not(.phase-meta) { font-size: var(--small); color: var(--muted); max-width: 25em }
 .checklist { margin-top: 1.6em; border-top: 1px solid var(--rule); max-width: 25em }
 .checklist li {
@@ -177,7 +178,10 @@
 /* After week 16 + How to apply share the orange band */
 .after { display: grid; grid-template-columns: 35% 1fr; align-items: start; padding-bottom: 5vw }
 .after .head { margin: 0; padding-right: 3vw }
-.after h2 { font-size: 3.4vw; letter-spacing: -.055em; line-height: 1.02 }
+/* A sub-head in the 35% column. At 800px and down it takes the base h2. */
+@media (min-width: 801px) {
+  .after h2 { font-size: 4.4vw; line-height: 1.02; letter-spacing: -.06em }
+}
 .after-copy { display: grid; gap: 1.4em; justify-items: start; padding-top: 2.6vw }
 .after-copy p:not(.sample) { font-size: 2.1vw; line-height: 1.16; font-weight: 520; letter-spacing: -.05em; max-width: 24em }
 .apply { padding-top: 0 }
@@ -233,7 +237,6 @@
   .phase-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; align-content: start; padding: 26px 0 40px 4vw; border-left: 0; border-bottom: 1px solid var(--rule) }
   .phase-body > * { grid-column: 1 }
   .phase-body .checklist { grid-column: 2; grid-row: 1 / 5; margin-top: 0; align-self: start }
-  .phase h3 { max-width: none }
 }
 
 @media (max-width: 1020px) {
@@ -254,12 +257,29 @@
   .sheet .key td { padding-block: 26px }
   .sheet .key th { padding-top: calc(26px + .42em) }
 
-
-  .after h2 { font-size: 4.4vw }
   .after-copy p:not(.sample) { font-size: 2.7vw }
   .step-num { font-size: 13vw }
   .closing-foot { grid-template-columns: 1fr auto; gap: 24px }
   .closing-foot p { grid-column: 1 }
+}
+
+/* Below ~890px the first bar segment is too narrow for its 12px name, so
+   the bar keeps its 3/5/5/3 segments and the names move into a 2 × 2 key. */
+@media (max-width: 900px) {
+  .ruler-phases { grid-template-rows: 14px auto auto }
+  .ruler-phases li { display: contents }
+  .ruler-phases li::before { content: ''; grid-row: 1; background: var(--c) }
+  .ruler-phases li:nth-child(4)::before { box-shadow: inset 0 0 0 1px var(--ink) }
+  .ruler-phases li:nth-child(1)::before { grid-column: 1 }
+  .ruler-phases li:nth-child(2)::before { grid-column: 2 }
+  .ruler-phases li:nth-child(3)::before { grid-column: 3 }
+  .ruler-phases li:nth-child(4)::before { grid-column: 4 }
+  .phase-name { display: flex; align-items: center; gap: 8px; padding-top: 12px; font-size: 12px; color: var(--ink); white-space: normal }
+  .phase-name::before { content: ''; width: 9px; height: 9px; flex-shrink: 0; background: var(--c); box-shadow: inset 0 0 0 1px var(--ink) }
+  .ruler-phases li:nth-child(1) .phase-name { grid-area: 2 / 1 / 3 / 3 }
+  .ruler-phases li:nth-child(2) .phase-name { grid-area: 2 / 3 / 3 / 5 }
+  .ruler-phases li:nth-child(3) .phase-name { grid-area: 3 / 1 / 4 / 3; padding-top: 8px }
+  .ruler-phases li:nth-child(4) .phase-name { grid-area: 3 / 3 / 4 / 5; padding-top: 8px }
 }
 
 @media (max-width: 800px) {
@@ -272,21 +292,6 @@
   .offer-hero > .label { margin-bottom: 5vw }
   .ruler { margin-top: 7vw }
   .ruler-weeks li { height: 26px }
-  /* The bar keeps its 3/5/5/3 segments; the names move into a 2 × 2 key. */
-  .ruler-phases { grid-template-rows: 14px auto auto }
-  .ruler-phases li { display: contents }
-  .ruler-phases li::before { content: ''; grid-row: 1; background: var(--c) }
-  .ruler-phases li:nth-child(4)::before { box-shadow: inset 0 0 0 1px var(--ink) }
-  .ruler-phases li:nth-child(1)::before { grid-column: 1 }
-  .ruler-phases li:nth-child(2)::before { grid-column: 2 }
-  .ruler-phases li:nth-child(3)::before { grid-column: 3 }
-  .ruler-phases li:nth-child(4)::before { grid-column: 4 }
-  .phase-name { display: flex; align-items: center; gap: 8px; padding-top: 12px; font-size: 11px; color: var(--ink); white-space: normal }
-  .phase-name::before { content: ''; width: 9px; height: 9px; flex-shrink: 0; background: var(--c); box-shadow: inset 0 0 0 1px var(--ink) }
-  .ruler-phases li:nth-child(1) .phase-name { grid-area: 2 / 1 / 3 / 3 }
-  .ruler-phases li:nth-child(2) .phase-name { grid-area: 2 / 3 / 3 / 5 }
-  .ruler-phases li:nth-child(3) .phase-name { grid-area: 3 / 1 / 4 / 3; padding-top: 8px }
-  .ruler-phases li:nth-child(4) .phase-name { grid-area: 3 / 3 / 4 / 5; padding-top: 8px }
   .hero-foot { grid-template-columns: 1fr auto; gap: 22px 5vw; margin-top: 8vw }
   .lede { grid-column: 1 / -1; grid-row: 1; font-size: clamp(22px, 5.4vw, 34px); padding: 0; max-width: 18em }
   .hero-down { grid-row: 2; margin: 0; font-size: 32px }
@@ -317,10 +322,8 @@
   .after { display: block; padding-bottom: 54px }
   .after .head { margin-bottom: 26px; padding: 0 }
   .after-copy { padding: 0 }
-  .after h2 { font-size: 9vw }
   .after-copy p:not(.sample) { font-size: clamp(20px, 4.6vw, 28px) }
   .apply .head { padding-top: 54px; margin-bottom: 24px }
-  .apply h2 { font-size: 10vw }
   .apply-meta { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 36px; font-size: 17px }
   .steps { grid-template-columns: 1fr; gap: 0; margin-bottom: 36px }
   .steps li { grid-template-columns: 22% 1fr; padding-block: 18px 28px }
@@ -341,27 +344,25 @@
 }
 
 @media (max-width: 540px) {
-  .ruler-weeks { font-size: 9.5px }
+  /* Only the phase starts keep a number; the other ticks keep their cells. */
+  .ruler-weeks { font-size: 12px }
   .ruler-weeks li { padding-left: 3px }
-  .kit { grid-template-columns: 1fr }
-  .kit li, .kit li:nth-child(odd), .kit li:nth-child(even), .kit li:nth-child(4n+1), .kit li:nth-child(4n) {
-    display: grid;
-    grid-template-columns: 47% 1fr;
-    column-gap: 5vw;
-    align-items: end;
-    padding: 24px 0 28px;
-    border-left: 0;
-  }
-  .figure { font-size: 15vw; margin: 0 }
-  .kit h3 { margin: 0 0 .1em; font-size: 20px }
-  .kit li > :not(.figure, h3) { grid-column: 1 / -1; margin-top: 14px }
-  .kit p:not(.figure) { font-size: 16px }
-  .kit .line-link { padding-top: 0; margin-top: 4px; justify-self: start }
+  .ruler-weeks li:not(:is(:nth-child(1), :nth-child(4), :nth-child(9), :nth-child(14))) { color: transparent }
+  /* The package stays two-up from the 1020px layout, on a tighter grid. */
+  .kit li, .kit li:nth-child(4n+1), .kit li:nth-child(4n) { padding: 18px 3.5vw 22px }
+  .kit li:nth-child(odd) { padding-left: 0 }
+  .kit li:nth-child(even) { padding-right: 0 }
+  .figure { font-size: 12vw; margin-bottom: 12px }
+  .kit h3 { font-size: 18px }
+  .kit p:not(.figure) { font-size: 15px }
   .profiles li > .index { font-size: 15vw }
   .profiles li, .profiles li:first-child, .profiles li:last-child { grid-template-columns: 24% 1fr }
-  .sheet tbody tr { grid-template-columns: 1fr; gap: 10px }
-  .sheet tbody td:last-child { grid-column: auto; grid-row: auto }
-  .sheet .big { font-size: 17vw }
+  /* Term and value share the first line; the plain-English note runs
+     full width under them. */
+  .sheet tbody tr { grid-template-columns: 36% 1fr; gap: 8px 4vw; align-items: baseline; padding: 16px 0 18px }
+  .sheet tbody td:last-child { grid-column: 1 / -1; grid-row: 2; font-size: 15px }
+  .sheet .value { font-size: 20px }
+  .sheet .big { font-size: 11vw }
   .phase { grid-template-columns: 17vw 1fr }
   .phase-bar span { padding: .8em .5em }
   .phase-body { display: block; padding: 22px 0 34px 5vw }
