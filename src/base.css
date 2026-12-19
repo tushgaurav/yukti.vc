@@ -120,20 +120,17 @@ nav#navigation a[aria-current]::after { background: var(--orange); height: 3px }
 }
 .action svg { width: 1.05em; height: 1.05em }
 .action.ghost { background: none; box-shadow: inset 0 0 0 1.5px currentColor; color: inherit }
-.label, .sample, .mono {
+.label, .mono {
   font: 500 clamp(12px,.96vw,19px)/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: .016em;
 }
-.label, .sample { display: flex; align-items: center; gap: .82em }
+.label { display: flex; align-items: center; gap: .82em }
 .label::before { content: ''; width: .78em; height: .78em; background: currentColor; flex-shrink: 0 }
-.sample { font-size: clamp(12px,.93vw,18px) }
-.sample::before { content: ''; border: 1.5px solid; width: .65em; height: .65em; transform: rotate(45deg); flex-shrink: 0 }
 .display { font-family: var(--anton); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .9 }
 
 /* Sections and bands */
 .section { padding: 6.7vw var(--gutter) }
-.section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4.6vw; gap: 20px }
 .band-blue { background: var(--blue); color: var(--paper); --rule: rgb(255 255 255 / .32) }
 .band-ink { background: var(--ink); color: var(--paper); --rule: rgb(255 255 255 / .3); --muted: #cfcec7 }
 .band-orange { background: var(--orange); color: var(--ink); --rule: rgb(17 17 17 / .3); --muted: #1d1d1b }
@@ -306,7 +303,6 @@ dialog .action { font-size: 16px; width: 100%; justify-content: center }
   nav#navigation a { font-size: 23px; min-height: 52px; letter-spacing: -.04em }
   .section { padding-block: max(54px, 9vw) }
   h2 { font-size: min(12vw, 64px) }
-  .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 9vw }
   .faq { display: block }
   .faq h2 { margin-bottom: .65em }
   .site-footer { padding-block: 44px 24px }

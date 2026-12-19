@@ -5,9 +5,9 @@ A static, multi-page site for a robotics and AI venture studio. Vite bundles the
 | Page | Path | Files |
 | --- | --- | --- |
 | Home | `/` | `index.html`, `src/home.css` |
-| About | `/about/` | `about/index.html`, `src/pages/about.css`, `src/pages/about.js` |
+| About | `/about/` | `about/index.html`, `src/pages/about.css` |
 | What we offer | `/offer/` | `offer/index.html`, `src/pages/offer.css` |
-| Partners and perks | `/partners/` | `partners/index.html`, `src/pages/partners.css`, `src/pages/partners.js` |
+| Partners and perks | `/partners/` | `partners/index.html`, `src/pages/partners.css` |
 
 ## Develop
 
@@ -36,7 +36,7 @@ Every link to `capital@yukti.vc` opens the contact dialog, so visitors without a
 
 ## Sample content
 
-Team profiles, terms, timings, facilities, milestones and partners are placeholders. Every partner company name is invented. Each section with sample content carries a "Sample …" tag, and the footer repeats the notice. Replace the content and remove the tags before launch.
+Team names, terms and partner companies are placeholders. Every partner company name is invented. The footer on every page says so. Replace them before launch.
 
 ## Type and artwork
 
@@ -56,8 +56,8 @@ Each test run builds the site and serves `dist/` on a temporary local server. Th
 - On every page: no script errors, one h1, no horizontal overflow from 320 to 1920px, and a header that doesn't overlap at its breakpoints.
 - That every internal link and anchor resolves, plus the mobile menu, the skip link and the current-page marker.
 - Contact links and the dialog's copy behaviour. The clipboard is stubbed.
-- The partner perk filter, and keyboard focus around its sticky bar.
-- The IST clock on the About page, and the FAQ and term sheet on the Offer page.
+- The perk list and its buttons on the Partners page.
+- The team list on the About page, and the weeks, FAQ and terms table on the Offer page.
 - The marquee pause control and reduced-motion behaviour.
 
 For production, run `npm run build` and serve `dist/` from the root of a static host. Font licence notices are included in the output.

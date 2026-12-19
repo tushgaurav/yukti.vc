@@ -30,28 +30,23 @@ test.describe('desktop', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yukti Ventures')
   })
 
-  test('home page links to the offer, partners and team, and those targets exist', async ({ page }) => {
+  test('home page links to the about and offer pages', async ({ page }) => {
     await page.goto('/')
     const main = page.getByRole('main')
-    for (const href of ['/offer/', '/partners/', '/about/#team']) {
-      await expect(main.locator(`a[href="${href}"]`).first()).toBeVisible()
-    }
-
-    await main.getByRole('link', { name: 'See the full offer and terms' }).click()
+    await main.getByRole('link', { name: 'Read the offer' }).click()
     await expect(page).toHaveURL('/offer/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('16 weeks')
 
     await page.goto('/')
-    await main.getByRole('link', { name: 'See the perks' }).click()
-    await expect(page).toHaveURL('/partners/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Partners and perks')
+    await main.getByRole('link', { name: 'About the studio' }).click()
+    await expect(page).toHaveURL('/about/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
 
-    await page.goto('/')
-    await main.getByRole('link', { name: 'Meet the whole studio' }).click()
-    await expect(page).toHaveURL('/about/#team')
-    const teamHeading = page.locator('#team').getByRole('heading', { name: 'The people you’ll work with' })
+  test('a link to the about team lands below the sticky header', async ({ page }) => {
+    await page.goto('/about/#team')
+    const teamHeading = page.locator('#team').getByRole('heading', { name: 'Who’s here' })
     await expect(teamHeading).toBeInViewport()
-    // The sticky header must not cover the section heading.
     const headerBottom = await page.getByRole('banner').evaluate(el => el.getBoundingClientRect().bottom)
     const headingTop = await teamHeading.evaluate(el => el.getBoundingClientRect().top)
     expect(headingTop).toBeGreaterThanOrEqual(headerBottom)

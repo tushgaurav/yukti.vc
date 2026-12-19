@@ -1,7 +1,6 @@
 import { expect, test } from './fixtures.js'
 
 const MARQUEES = [
-  { path: '/', marquee: '.perks-teaser .marquee' },
   { path: '/partners/', marquee: '.p-strip.marquee' },
 ]
 
@@ -66,8 +65,8 @@ for (const { path, marquee } of MARQUEES) {
 
 test('switching the preference at runtime stops the marquee', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  const track = page.locator('.perks-teaser .marquee > ul').first()
+  await page.goto('/partners/')
+  const track = page.locator('.p-strip.marquee > ul').first()
   await expect(track).toHaveCSS('animation-name', 'marquee')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(track).toHaveCSS('animation-name', 'none')
