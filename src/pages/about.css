@@ -1,0 +1,180 @@
+/* About page. Shared components are in ../base.css. */
+
+/* Poster type. Anton's cap height is .86em, so line-height 1 leaves about
+   .14em between stacked caps, as on the home hero. Letter-spacing is set
+   on each line because an em value inherits as the parent's px value.
+   Each size below fills the gutter-to-gutter width (93.6vw, or 90vw at
+   800px and down) with the line's measured ink width; each negative
+   margin removes the first glyph's side bearing. */
+.poster {
+  font: 400 11.596vw/1 var(--anton);
+  text-transform: uppercase;
+  margin-left: -.014em;
+}
+.poster .line { display: block; width: max-content; white-space: nowrap }
+.poster span, .pull-text span { letter-spacing: -.01em }
+
+/* Hero: the workshop chip makes line one as wide as line two, so both
+   lines run gutter to gutter at one cap height. */
+.opener { padding: 2.2vw var(--gutter) 2.6vw }
+.opener .label { margin-bottom: 1.4vw }
+.chip {
+  display: inline-block;
+  vertical-align: baseline;
+  width: 1.417em;
+  height: .86em;
+  overflow: hidden;
+  background: var(--ink);
+}
+.chip img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 42% }
+.opener-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4vw;
+  margin-top: 3vw;
+  padding-top: 1.5vw;
+  border-top: 1px solid var(--rule);
+}
+.lede { font-size: 2.3vw; line-height: 1.12; letter-spacing: -.052em; font-weight: 520; max-width: 21em; text-wrap: balance }
+.stamp { text-align: right; line-height: 1.6 }
+.stamp .credit { color: var(--muted); font-size: max(12px, .84em); margin-top: .5em }
+
+/* The name: a dictionary entry on ink */
+.name { padding: 6.7vw var(--gutter) }
+.lexicon { display: grid; grid-template-columns: 35% 1fr; align-items: start; border-top: 3px solid var(--paper) }
+/* Sized so the word's ink ends about 3vw short of the entry column. */
+.word {
+  font: 700 21.2vw/1 Anek, var(--anton);
+  color: var(--orange);
+  margin: .035em 0 0 .025em;
+}
+.entry { padding-top: 1.4vw }
+.entry-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4em 1.6em; padding-bottom: 1.2vw; border-bottom: 1px solid var(--rule) }
+.headword { font-size: 4.6vw; font-weight: 600; letter-spacing: -.055em; line-height: 1 }
+.pos { font: 500 clamp(12px,.96vw,19px)/1.3 var(--mono); text-transform: uppercase; color: var(--muted) }
+.pos [lang=hi] { font: 500 1.45em/1 Anek, Geist, sans-serif; text-transform: none; color: var(--paper); margin-left: .2em; letter-spacing: 0 }
+.def { font-size: 4.6vw; line-height: 1.02; letter-spacing: -.055em; font-weight: 420; max-width: 12em; padding-block: 2.2vw 4vw }
+.gloss { padding-top: 1.2vw; border-top: 1px solid var(--rule); font-size: clamp(17px,1.44vw,34px); line-height: 1.3; color: var(--orange) }
+
+/* Story: the heading runs wide, the two paragraphs sit side by side */
+.story h2 { max-width: 13em; margin-bottom: 3.6vw }
+.story-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin-left: 35% }
+.story-body p { max-width: 26em; font-size: clamp(17px,1.44vw,34px); line-height: 1.32 }
+
+/* Why Noida: the word, and one line beside it */
+.noida { background: var(--paper-2) }
+.noida-poster { display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw }
+/* Same size and stretch as YUKTI on the home hero. scaleX doesn't change
+   layout width, so the right margin reserves the extra 8.9%. */
+.noida-word {
+  font: 400 21.15vw/.86 var(--anton);
+  text-transform: uppercase;
+  letter-spacing: -.001em;
+  transform: scaleX(1.089);
+  transform-origin: left;
+  margin: 0 4.1vw 0 -.0415em;
+  white-space: nowrap;
+}
+.noida-copy { max-width: 17em; font-size: clamp(18px,1.67vw,40px); line-height: 1.25; letter-spacing: -.03em; padding-bottom: .2em }
+
+/* Pull line: three lines, each filled to the width, on ruled lines */
+.pull { padding: 2.2vw var(--gutter) 3.4vw }
+.pull-text { font-family: var(--anton); text-transform: uppercase; line-height: 1.02 }
+.pull-text span { display: block; white-space: nowrap; padding-top: .06em; border-bottom: 1px solid var(--rule) }
+.pull-text span:nth-child(1) { font-size: 12.85vw; text-indent: -.0098em }
+.pull-text span:nth-child(2) { font-size: 13.97vw; text-indent: -.0313em }
+.pull-text span:nth-child(3) { font-size: 10.98vw; text-indent: -.0132em; border-bottom: 0 }
+
+/* Team: a credit list */
+.team h2 { margin-bottom: 3vw }
+.credits li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em 4vw;
+  padding-block: 1vw .8vw;
+  border-top: 1px solid var(--rule);
+}
+.credits li:last-child { border-bottom: 1px solid var(--rule) }
+.who { font: 400 6.2vw/.95 var(--anton); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap }
+.role { font-size: clamp(17px,1.44vw,34px); letter-spacing: -.03em; color: var(--muted); text-align: right }
+.hiring { display: flex; flex-wrap: wrap; align-items: center; gap: .2em 1.4em; margin-top: 2.6vw; font-size: clamp(17px,1.44vw,34px); letter-spacing: -.03em }
+
+/* Closing poster: each line filled to the width */
+.closing { padding: 6.7vw var(--gutter) 5vw }
+.closing .poster { margin-left: 0 }
+.closing .line:first-child { font-size: 13.937vw; margin-left: -.0381em }
+.closing .line:last-child { font-size: 11.839vw; margin-left: -.0098em }
+.closing-foot { margin-top: 3vw; padding-top: 2vw; border-top: 1px solid var(--rule) }
+
+@media (max-width: 1020px) {
+  .lede { font-size: 2.7vw }
+  .name, .closing { padding-block: 70px }
+  .story-body { margin-left: 25% }
+}
+
+/* Phone and small tablet */
+@media (max-width: 800px) {
+  .opener { padding-block: 5vw 9vw }
+  .opener .label { margin-bottom: 5vw }
+  /* Four lines: each pair shares a size and fills the width. */
+  .opener .poster { font-size: 24.046vw; line-height: .96; margin-left: 0 }
+  .opener .line { width: auto }
+  .opener .line > span:not(.chip) { display: block; width: max-content }
+  .opener .line.one > span:first-child { margin-left: -.0146em }
+  .opener .line.one > span:last-child { display: inline-block }
+  .opener .line.one .chip { width: 1.063em }
+  .opener .line.two { font-size: 16.886vw; line-height: 1 }
+  .opener .line.two > span:first-child { margin-left: -.0132em }
+  .opener .line.two > span:last-child { margin-left: -.0381em }
+  .opener-foot { grid-template-columns: 1fr; gap: 28px; margin-top: 8vw; padding-top: 20px }
+  .lede { font-size: clamp(22px, 6.2vw, 36px); line-height: 1.12 }
+  .stamp { text-align: left; display: flex; flex-wrap: wrap; gap: .2em 1.4em }
+  .stamp .credit { flex-basis: 100%; margin-top: .4em }
+
+  .name, .closing { padding-block: 13vw }
+  .lexicon { grid-template-columns: 1fr }
+  .word { font-size: 46vw; margin: .04em 0 .3em .025em }
+  .entry { padding-top: 0 }
+  .headword { font-size: 12vw }
+  .entry-top { padding-bottom: 16px }
+  .def { font-size: clamp(30px, 8.4vw, 52px); padding-block: 20px 36px }
+  .gloss { padding-top: 18px; font-size: clamp(17px, 3vw, 21px) }
+
+  .story h2 { margin-bottom: 28px }
+  .story-body { display: block; margin: 0 }
+  .story-body p { font-size: clamp(17px, 3vw, 21px) }
+  .story-body p + p { margin-top: 1em }
+
+  .noida-poster { flex-direction: column; align-items: stretch; gap: 6vw }
+  .noida-word { font-size: 42.2vw; margin: 0 0 0 -.0381em; transform: none }
+  .noida-copy { font-size: clamp(19px, 5vw, 30px); max-width: 20em }
+
+  .pull { padding-block: 6vw 8vw }
+  .pull-text span:nth-child(1) { font-size: 12.356vw }
+  .pull-text span:nth-child(2) { font-size: 13.438vw }
+  .pull-text span:nth-child(3) { font-size: 10.56vw }
+
+  .team h2 { margin-bottom: 28px }
+  .credits li { padding-block: 14px 12px }
+  .who { font-size: 7.4vw }
+  .role { font-size: 16px }
+  .hiring { margin-top: 24px; font-size: 17px }
+
+  /* Four lines, each filled to the width */
+  .closing .poster { line-height: .98; margin: 0 }
+  .closing .line:nth-child(n) { width: auto; margin-left: 0 }
+  .closing .line > span { display: block; width: max-content }
+  .closing .line:first-child > span:first-child { font-size: 28.06vw; margin-left: -.0381em }
+  .closing .line:first-child > span:last-child { font-size: 27.56vw; margin-left: -.0098em }
+  .closing .line:last-child > span:first-child { font-size: 21.91vw; margin-left: -.0098em }
+  .closing .line:last-child > span:last-child { font-size: 25.37vw; margin-left: -.0186em }
+  .closing-foot { margin-top: 8vw; padding-top: 24px }
+}
+
+@media (max-width: 540px) {
+  .credits li { flex-direction: column; align-items: flex-start; gap: 6px; padding-block: 16px 14px }
+  .who { font-size: 11vw }
+  .role { text-align: left }
+}

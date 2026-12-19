@@ -1,0 +1,165 @@
+/* What we offer. Shared components are in ../base.css.
+   Page rhythm: paper hero and weeks, ink terms, paper FAQ, blue close. */
+
+/* Phase colours, shared by the ruler bars. */
+.phase:nth-child(1) { --c: var(--orange); --on: var(--ink) }
+.phase:nth-child(2) { --c: var(--blue); --on: var(--paper) }
+.phase:nth-child(3) { --c: var(--ink); --on: var(--paper) }
+.phase:nth-child(4) { --c: var(--paper-2); --on: var(--ink) }
+
+/* Hero: each line is sized to the full measure. The divisors are the
+   line widths in Anton at 100px with -.01em tracking (574, 514, 632px),
+   so 100cqw / 5.75 fills the h1's content box. Tracking is set on the
+   spans because an em value inherits as the parent's computed length. */
+.offer-hero { padding: 2.1vw var(--gutter) 4.6vw; overflow: clip }
+.offer-hero > .label { margin-bottom: 1.9vw }
+.poster {
+  container-type: inline-size;
+  font-family: var(--anton);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .86;
+  margin-left: -.18vw;
+}
+.poster span { display: block; white-space: nowrap; width: max-content; letter-spacing: -.01em }
+.poster span:nth-child(1) { font-size: calc(100cqw / 5.75) }
+.poster span:nth-child(2) { font-size: calc(100cqw / 5.15); margin-top: .07em }
+.poster span:nth-child(3) { font-size: calc(100cqw / 6.335); margin-top: .09em }
+
+.hero-foot {
+  display: grid;
+  grid-template-columns: 3fr 10fr 3fr;
+  align-items: start;
+  margin-top: 2.6vw;
+}
+.hero-down { display: grid; place-items: center start; width: max(44px, 1.2em); height: max(44px, 1.2em); margin-top: -.2em; font-size: clamp(26px, 2.6vw, 54px) }
+.hero-down svg { stroke-width: 1.65; transition: transform 210ms var(--ease) }
+.lede { font-size: 2.1vw; line-height: 1.12; font-weight: 520; letter-spacing: -.05em; max-width: 21em; padding-left: .5vw; text-wrap: balance }
+
+/* The 16 weeks: numbered ticks over the four phases, each as wide as
+   its weeks (3/5/5/3), with one sentence under its bar. */
+.weeks { padding: 0 var(--gutter) 7vw }
+.ruler-weeks {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  font: 500 clamp(12px, .74vw, 15px)/1 var(--mono);
+  box-shadow: inset -1px 0 var(--ink);
+}
+.ruler-weeks li { position: relative; height: 2.1vw; min-height: 22px; padding-left: .5em; border-left: 1px solid var(--ink) }
+.ruler-weeks li::after { content: ''; position: absolute; left: 50%; bottom: 0; height: 32%; border-left: 1px solid var(--ink) }
+.ruler-weeks li:not(:is(:nth-child(1), :nth-child(4), :nth-child(9), :nth-child(14))) { color: var(--muted) }
+.track { display: grid; grid-template-columns: 3fr 5fr 5fr 3fr }
+.phase h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  background: var(--c);
+  color: var(--on);
+  font: 500 clamp(12px, .8vw, 16px)/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .016em;
+  padding: .95em .62em;
+  white-space: nowrap;
+}
+.phase:nth-child(4) h3 { box-shadow: inset 0 0 0 1px var(--ink) }
+.phase .range { display: none }
+.phase p { padding: 1.3vw 1.6vw 0 .62em; border-left: 1px solid var(--rule); min-height: 7.5vw; font-size: clamp(17px, 1.3vw, 30px); line-height: 1.3; letter-spacing: -.03em }
+
+/* Terms: one giant number with the heading on its baseline, then the
+   short list on the page's 35% split. */
+.terms { display: grid; grid-template-columns: auto 1fr; column-gap: 3.4vw; align-items: end }
+.stake {
+  font: 400 36vw/.74 var(--anton);
+  letter-spacing: -.02em;
+  color: var(--orange);
+  margin: -.01em 0 0 -.035em;
+  white-space: nowrap;
+}
+/* The negative margin sets the heading's baseline on the figure's. */
+.terms h2 { max-width: 7.5em; margin-bottom: -.47em }
+.sheet { grid-column: 1 / -1; width: 100%; margin-top: 5.4vw; border-collapse: collapse; text-align: left; border-top: 1px solid var(--paper) }
+.sheet tr { border-bottom: 1px solid var(--rule) }
+.sheet th, .sheet td { vertical-align: baseline; padding: 1.15vw 0 }
+.sheet th {
+  width: 35%;
+  padding-right: 2vw;
+  font: 500 clamp(12px, .96vw, 19px)/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .016em;
+  color: var(--muted);
+}
+.sheet td { font-size: clamp(19px, 1.67vw, 40px); font-weight: 520; letter-spacing: -.04em; line-height: 1.2 }
+
+/* FAQ */
+.faq h2 { padding-right: 3vw }
+
+/* Closing poster */
+.closing { padding: 5.4vw var(--gutter) 3.4vw; overflow: clip }
+.closing h2 {
+  container-type: inline-size;
+  line-height: .84;
+  margin-left: -.2vw;
+}
+.closing h2 span { font-size: calc(100cqw / 6.47); letter-spacing: -.01em; white-space: nowrap }
+.closing-foot {
+  display: grid;
+  grid-template-columns: 35% 1fr auto;
+  align-items: center;
+  gap: 3vw;
+  margin-top: 3.2vw;
+  padding-top: 1.6vw;
+  border-top: 1px solid var(--rule);
+}
+.closing-foot p { grid-column: 2; max-width: 30em; font-size: clamp(17px, 1.44vw, 34px); line-height: 1.3; letter-spacing: -.032em }
+
+@media (hover:hover) and (pointer:fine) {
+  .hero-down:hover svg { transform: translateY(5px) }
+}
+
+@media (max-width: 1020px) {
+  .lede { font-size: 2.6vw }
+  .closing-foot { grid-template-columns: 1fr auto; gap: 24px }
+  .closing-foot p { grid-column: 1 }
+}
+
+/* Below 900px the 3-week bars are too narrow for their names, so the
+   phases stack under the ticks, each bar showing its weeks. */
+@media (max-width: 900px) {
+  .track { grid-template-columns: 1fr; gap: 0; margin-top: 18px }
+  .phase .range { display: inline }
+  .phase p { min-height: 0; padding: 14px 0 26px; border: 0; font-size: clamp(17px, 2.6vw, 21px) }
+}
+
+@media (max-width: 800px) {
+  .offer-hero { padding: 5vw var(--gutter) 11vw }
+  .offer-hero > .label { margin-bottom: 5vw }
+  .ruler-weeks li { height: 26px }
+  .hero-foot { grid-template-columns: 1fr auto; gap: 22px 5vw; margin-top: 8vw }
+  .lede { grid-column: 1 / -1; grid-row: 1; font-size: clamp(22px, 5.4vw, 34px); padding: 0; max-width: 18em }
+  .hero-down { grid-row: 2; margin: 0; font-size: 32px }
+
+  .weeks { padding: 0 var(--gutter) 13vw }
+
+  .terms { display: block }
+  .stake { font-size: 59vw; margin-bottom: 7vw }
+  .terms h2 { margin-bottom: 0 }
+  .sheet { margin-top: 32px }
+  .sheet th, .sheet td { padding-block: 16px }
+  .sheet th { width: 34% }
+  .sheet td { font-size: clamp(18px, 3.4vw, 24px) }
+
+  .closing { padding: 13vw var(--gutter) 9vw }
+  .closing h2 span { display: block }
+  .closing h2 span:first-child { font-size: calc(100cqw / 2.975) }
+  .closing h2 span:last-child { font-size: calc(100cqw / 3.275); margin-top: .02em }
+  .closing-foot { grid-template-columns: 1fr; justify-items: start; gap: 22px; margin-top: 8vw; padding-top: 22px }
+  .closing-foot p { font-size: 17px }
+}
+
+@media (max-width: 540px) {
+  /* Only the phase starts keep a number; the other ticks keep their cells. */
+  .ruler-weeks { font-size: 12px }
+  .ruler-weeks li { padding-left: 3px }
+  .ruler-weeks li:not(:is(:nth-child(1), :nth-child(4), :nth-child(9), :nth-child(14))) { color: transparent }
+  .sheet th { width: 30% }
+}

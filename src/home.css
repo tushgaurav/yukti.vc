@@ -1,0 +1,148 @@
+/* Home page. Shared components are in base.css. */
+
+/* The two lines share a cap height. Their widths leave a space for
+   the index finger and place the cube between the I and the U. */
+.hero {
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 2.6vw;
+  padding: 2.4vw var(--gutter) 2.4vw;
+  min-height: min(calc(100svh - var(--head)), 56.5vw);
+}
+.poster { position: relative }
+.hero h1 {
+  font: 400 21.15vw/.86 var(--anton);
+  text-transform: uppercase;
+  letter-spacing: -.009em;
+  margin-left: -.25vw;
+}
+.hero h1 span {
+  display: block;
+  width: max-content;
+  transform-origin: left;
+  letter-spacing: -.001em;
+  transform: scaleX(1.089);
+}
+.hero h1 span + span { margin-top: 1.55vw; transform: scaleX(1.262); letter-spacing: -.009em }
+.grip {
+  position: absolute;
+  width: 53.5vw;
+  top: -5.45vw;
+  right: -6vw;
+  transform: rotate(-6.5deg);
+  user-select: none;
+  pointer-events: none;
+}
+.grip img { width: 100%; height: auto; transform-origin: 96% 42% }
+.intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 8% 40% 1fr auto;
+}
+.scroll { width: fit-content; padding: .12em; margin-left: -.12em; font-size: 3.8vw; min-width: 44px }
+.scroll svg { stroke-width: 1.65; transition: transform 210ms var(--ease) }
+.tagline { font-size: 2.45vw; line-height: 1.035; font-weight: 535; letter-spacing: -.056em }
+.summary { font-size: clamp(17px,1.44vw,34px); letter-spacing: -.032em; line-height: 1.29; max-width: 21em; padding-right: 2em; text-wrap: balance }
+
+/* Studio */
+.studio { display: grid; grid-template-columns: 1fr 1fr }
+.studio figure { position: relative }
+.studio figure img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50% }
+.studio figcaption { position: absolute; bottom: 16px; left: 16px; background: var(--ink); padding: 6px 10px; font-size: clamp(12px,.8vw,14px) }
+.studio-copy { padding: 4.5vw }
+.studio-copy p { max-width: 30em; margin-top: 1em; font-size: clamp(17px,1.44vw,34px); line-height: 1.3; letter-spacing: -.03em }
+.statement {
+  font: 400 6.2vw/.98 var(--anton);
+  text-transform: uppercase;
+  letter-spacing: -.022em;
+  margin: 0 0 .5em;
+}
+
+/* What we build */
+.fields { margin-top: 4vw }
+.fields article {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 26em);
+  column-gap: 4vw;
+  align-items: end;
+  padding-block: 2.1vw 2.3vw;
+}
+.fields article:last-child { border-bottom: 1px solid var(--rule) }
+.fields h3 { font: 400 6.2vw/.86 var(--anton); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: -.06em }
+.fields p { padding-bottom: .15em }
+
+/* For founders */
+.terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw }
+.terms div { border-top: 1px solid var(--rule); padding-top: 1.5em }
+.terms dd:nth-child(2) {
+  font: 400 9.15vw/1.03 var(--anton);
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: -.008em;
+  margin: .28em 0 .21em;
+  white-space: nowrap;
+}
+.terms dd span { font-size: .53em; letter-spacing: -.01em }
+.terms .unit { text-transform: none; font-size: .65em }
+.terms dd:last-child { color: var(--muted); max-width: 18em }
+.founders h2 { margin-bottom: 3.4vw }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2em 2.4em; margin-top: 4.4vw }
+.more { font-size: var(--small) }
+
+/* Contact */
+.contact { padding: 4.2vw var(--gutter) 5vw }
+.address { display: inline-flex; justify-content: space-between; align-items: center; width: 100%; font-size: 11.65vw; font-weight: 520; line-height: 1.12; letter-spacing: -.051em; margin: .12em 0 0 -.04em }
+.address svg { width: .74em; height: .74em; stroke-width: 1.5; transition: transform 210ms var(--ease) }
+
+@media (hover:hover) and (pointer:fine) {
+  .address:hover svg { transform: translate(5%,-5%) }
+  .scroll:hover svg { transform: translateY(5px) }
+}
+@media (max-width: 1020px) {
+  .tagline { font-size: 2.85vw }
+  .intro { grid-template-columns: 7% 34% auto auto }
+  .intro .action { justify-self: end }
+  .summary { font-size: 16px; padding-right: 1.5em }
+}
+@media (max-width: 800px) {
+  .hero { padding-block: 6vw 9vw; gap: 7vw }
+  .poster { height: 100.5vw }
+  .hero h1 { font-size: 41vw; margin-left: -.65vw }
+  .hero h1 span:first-child { transform: scaleX(1.113) }
+  .hero h1 span + span { position: absolute; bottom: 0; font-size: 27.2vw; transform: scaleX(.947) }
+  .grip { width: 89vw; top: 29vw; right: -10vw; transform: rotate(-5deg) }
+  .intro { grid-template-columns: 1fr auto; gap: 24px 5vw }
+  .tagline { font-size: 5.3vw }
+  .summary { font-size: clamp(16px, 2.55vw, 21px); width: 38vw; padding: 0; text-wrap: pretty }
+  .scroll { grid-area: 2/2; justify-self: end; min-height: 44px; display: grid; place-items: center; font-size: 32px }
+  .intro .action { justify-self: start; gap: 1em }
+  .studio { display: flex; flex-direction: column-reverse }
+  .studio-copy { padding: 12vw var(--gutter) }
+  .studio-copy p { font-size: clamp(17px, 3vw, 21px) }
+  .statement { font-size: 14.6vw; margin: 0 0 .45em }
+  .studio figure img { position: static; height: auto }
+  .fields { margin-top: 36px }
+  .fields article { display: block; padding-block: 24px 28px }
+  .fields h3 { font-size: 9.4vw; margin-bottom: 14px }
+  .terms { grid-template-columns: 1fr; gap: 32px }
+  .terms div { display: grid; grid-template-columns: 41% 1fr; gap: 12px; align-items: center }
+  .terms dt { grid-column: 1/-1 }
+  .terms dd:nth-child(2) { font-size: 12vw; margin: 0 }
+  .founders h2 { margin-bottom: 32px }
+  .actions { margin-top: 40px }
+  .contact { padding-block: 12vw }
+  .address { font-size: 11.1vw; margin-top: .5em }
+}
+@media (max-width: 540px) {
+  .hero { padding-block: 6vw 10vw; gap: 9vw }
+  .intro { grid-template-columns: 1fr auto; gap: 20px }
+  .tagline { font-size: 8.6vw; grid-column: 1/3 }
+  .summary { grid-column: 1/3; width: auto; font-size: 17px; margin-bottom: 4px }
+  .scroll { grid-area: 3/2 }
+  .intro .action { gap: 2em }
+  .terms div { display: block }
+  .terms dd:nth-child(2) { font-size: 20vw; margin-block: .23em }
+}

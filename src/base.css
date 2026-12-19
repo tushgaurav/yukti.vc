@@ -1,0 +1,326 @@
+/* Shared by every page: type, colour, header, footer, dialog and the
+   small set of components the pages compose. Page layouts live in
+   src/home.css and src/pages/*.css. */
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Plex;
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Anton;
+  font-display: swap;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+}
+/* Anton's latin file has no rupee sign; take it from latin-ext. */
+@font-face {
+  font-family: Anton;
+  font-display: swap;
+  src: url('@fontsource/anton/files/anton-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
+/* Devanagari only: Anek at 75% width, variable weight 100–800, subset to
+   the About page's Devanagari text (see tools/subset-devanagari.md). */
+@font-face {
+  font-family: Anek;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/anek-yukti.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A8E0-A8FF;
+}
+
+:root {
+  --paper: #f7f6ef;
+  --paper-2: #e8e6da;
+  --ink: #131311;
+  --orange: #ff5a1d;
+  --blue: #173aed;
+  --muted: #5b5b55;
+  --rule: rgb(17 17 17 / .25);
+  --gutter: 3.2vw;
+  --head: clamp(76px,6.4vw,128px);
+  --ease: cubic-bezier(.23,1,.32,1);
+  --small: clamp(15px,1.15vw,26px);
+  --anton: Anton, Impact, 'Arial Narrow', sans-serif;
+  --mono: Plex, ui-monospace, monospace;
+  font-family: Geist, Arial, sans-serif;
+  font-size: clamp(16px,1.35vw,30px);
+  letter-spacing: -.03em;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: var(--head);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0 }
+h1, h2, h3, h4 { font-weight: 530; text-wrap: balance }
+ul, ol { padding: 0; list-style: none }
+p, dd, li { line-height: 1.42; text-wrap: pretty }
+address { font-style: normal }
+button, a, summary { -webkit-tap-highlight-color: transparent; color: inherit; cursor: pointer }
+button { background: none; font: inherit; border: 0; padding: 0 }
+[hidden] { display: none !important }
+a { text-decoration: none }
+svg, img { display: block; flex-shrink: 0 }
+svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2 }
+.symbols { position: absolute; width: 0; height: 0 }
+::selection { background: #ffb08c; color: var(--ink) }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
+.skip { position: fixed; top: -100px; left: 12px; padding: 14px; z-index: 10; background: var(--paper) }
+.skip:focus { top: 12px }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+button, .action { transition: transform 150ms var(--ease), color 160ms ease, background-color 160ms ease }
+button:active, .action:active { transform: scale(.97) }
+
+/* Header */
+.topbar, .site-footer { padding-inline: var(--gutter); background: var(--paper); font-size: var(--small); font-weight: 510 }
+.topbar { display: flex; align-items: center; justify-content: space-between; height: var(--head); position: sticky; top: 0; z-index: 5; transition: box-shadow 170ms ease }
+.topbar.scrolled { box-shadow: inset 0 -1px var(--rule) }
+.menu { display: none }
+.brand { display: inline-flex; align-items: center; gap: .72em; letter-spacing: -.035em; font-weight: 580; line-height: 1.02 }
+.brand img { width: 2.65em; height: auto }
+nav#navigation { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2.75vw; white-space: nowrap }
+nav#navigation a, .back, .line-link { display: inline-flex; align-items: center; position: relative; min-height: 44px; gap: .7em }
+nav#navigation a::after, .line-link::after, .back::after {
+  content: '';
+  position: absolute;
+  bottom: calc(50% - .97em);
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 210ms var(--ease);
+}
+nav#navigation a[aria-current]::after, .line-link::after { transform: scaleX(1) }
+nav#navigation a[aria-current]::after { background: var(--orange); height: 3px }
+.line-link svg, .action svg { transition: transform 210ms var(--ease) }
+
+/* Buttons and labels */
+.action {
+  display: inline-flex;
+  min-height: 48px;
+  justify-content: space-between;
+  align-items: center;
+  padding: .94em 1.25em;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: clamp(17px,1.32vw,32px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-weight: 560;
+  gap: 2.1em;
+}
+.action svg { width: 1.05em; height: 1.05em }
+.action.ghost { background: none; box-shadow: inset 0 0 0 1.5px currentColor; color: inherit }
+.label, .mono {
+  font: 500 clamp(12px,.96vw,19px)/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .016em;
+}
+.label { display: flex; align-items: center; gap: .82em }
+.label::before { content: ''; width: .78em; height: .78em; background: currentColor; flex-shrink: 0 }
+.display { font-family: var(--anton); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .9 }
+
+/* Sections and bands */
+.section { padding: 6.7vw var(--gutter) }
+.band-blue { background: var(--blue); color: var(--paper); --rule: rgb(255 255 255 / .32) }
+.band-ink { background: var(--ink); color: var(--paper); --rule: rgb(255 255 255 / .3); --muted: #cfcec7 }
+.band-orange { background: var(--orange); color: var(--ink); --rule: rgb(17 17 17 / .3); --muted: #1d1d1b }
+/* currentColor rings vanish when a button's text matches the band. */
+.band-ink :focus-visible, .band-blue :focus-visible { outline-color: var(--paper) }
+.band-orange :focus-visible { outline-color: var(--ink) }
+.band-blue .action:not(.ghost), .band-orange .action:not(.ghost) { background: var(--ink); color: var(--paper) }
+h2 { font-size: 6.2vw; line-height: .99; letter-spacing: -.066em }
+h3 { font-size: clamp(26px, 2.8vw, 68px); letter-spacing: -.052em; line-height: 1.05 }
+h4 { font-size: clamp(20px, 1.67vw, 40px); letter-spacing: -.04em }
+
+/* FAQ: heading column + disclosure list */
+.faq { display: grid; grid-template-columns: 35% 1fr; align-items: start }
+details { border-bottom: 1px solid var(--rule) }
+summary {
+  font-size: clamp(20px, 1.65vw, 36px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding: 1.15em 0;
+  font-weight: 500;
+  list-style: none;
+}
+details:first-child summary { padding-top: .48em }
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: '';
+  width: .82em;
+  height: .82em;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease);
+}
+details[open] summary::after { transform: rotate(45deg) }
+details p { max-width: 36em; padding: 0 1em 1.6em 0 }
+details a { text-decoration: underline; text-underline-offset: .18em }
+
+/* Marquee: put the list twice, the second copy aria-hidden. site.js adds
+   a pause button (WCAG 2.2.2), an end cap in the marquee's background. */
+.marquee { position: relative; overflow: clip; display: flex; width: 100%; user-select: none }
+.marquee > ul { display: flex; flex-shrink: 0; gap: var(--marquee-gap, 4vw); padding-right: var(--marquee-gap, 4vw); white-space: nowrap }
+.marquee-toggle {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: none;
+  place-items: center;
+  width: max(64px, 5.6vw);
+  font-size: max(20px, 1.4vw);
+  background-color: inherit;
+  border-left: 1px solid var(--rule);
+}
+.marquee-toggle:focus-visible { outline-offset: -6px }
+.marquee-toggle .play { display: none; fill: currentColor; stroke: none }
+.marquee.paused .marquee-toggle .play { display: block }
+.marquee.paused .marquee-toggle .pause { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee > ul { animation: marquee var(--marquee-time, 60s) linear infinite }
+  .marquee:hover > ul, .marquee.paused > ul { animation-play-state: paused }
+  .marquee-toggle { display: grid }
+}
+@keyframes marquee { to { transform: translateX(-100%) } }
+
+/* Footer */
+.site-footer { padding-block: 4vw 2.2vw; border-top: 1px solid var(--rule) }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 3vw; align-items: start }
+.footer-brand { font-size: clamp(22px,2.2vw,46px); letter-spacing: -.055em }
+.footer-brand img { width: 1.6em }
+.footer-col .label { margin-bottom: 1.1em; color: var(--muted) }
+.footer-col li { line-height: 1.25 }
+.footer-col a { display: inline-flex; min-height: 40px; align-items: center; position: relative }
+.footer-col a[aria-current] { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: .3em }
+.footer-col li:not(:has(a)) { padding-block: 9px }
+.back svg { transform: rotate(180deg) }
+.footer-base { display: flex; justify-content: space-between; gap: 2em; margin-top: 4.5vw; padding-top: 1.4em; border-top: 1px solid var(--rule); font-size: .88em; font-weight: 440; color: var(--muted) }
+.footer-base small { font-size: inherit }
+
+/* Contact dialog */
+:root:has(dialog[open]) { overflow: hidden }
+dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  padding: clamp(26px, 4vw, 46px);
+  border-radius: 8px;
+  width: min(490px, 100% - 32px);
+  max-width: none;
+}
+dialog[open] {
+  transition: opacity 180ms ease, transform 240ms var(--ease);
+  @starting-style { transform: translateY(10px) scale(.98); opacity: 0 }
+}
+dialog::backdrop { background-color: rgb(0 15 40 / .42) }
+.close {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  height: 44px;
+  width: 44px;
+  font-size: 23px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+dialog h2 { font-size: clamp(32px, 5vw, 42px); margin: .65em 0 .4em; line-height: 1.1 }
+dialog p { font-size: 17px }
+.mail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0;
+  padding-block: 6px;
+  border-block: 1px solid var(--rule);
+  font-size: 17px;
+  letter-spacing: -.02em;
+  user-select: all;
+}
+.copy { display: inline-flex; align-items: center; justify-content: center; gap: .38em; min-height: 44px; font-weight: 500; font-size: 14px; user-select: none }
+dialog .action { font-size: 16px; width: 100%; justify-content: center }
+
+@media (hover:hover) and (pointer:fine) {
+  nav#navigation a:hover::after, .back:hover::after { transform: scaleX(1) }
+  .action:hover { color: var(--paper); background: var(--blue) }
+  .band-blue .action:not(.ghost):hover { color: var(--ink); background: var(--orange) }
+  .action.ghost:hover { color: var(--paper); background: var(--ink); box-shadow: none }
+  .band-ink .action.ghost:hover, .band-blue .action.ghost:hover { color: var(--ink); background: var(--paper) }
+  .action:hover svg, .line-link:hover svg { transform: translate(2px,-2px) }
+  .footer-col a:hover { text-decoration: underline; text-underline-offset: .3em }
+  .close:hover { background-color: #e9e9df }
+  .copy:hover { color: var(--blue) }
+  summary:hover::after { color: var(--orange) }
+}
+@media (max-width: 1020px) {
+  nav#navigation { gap: 2.15vw; position: static; transform: none }
+  .section { padding-block: 70px }
+  .footer-grid { grid-template-columns: 1fr 1fr auto }
+  .footer-brand { grid-column: 1/-1; margin-bottom: 12px }
+}
+@media (max-width: 800px) {
+  :root { --gutter: 5vw; --head: 70px }
+  .brand { font-size: 14px }
+  .secondary { margin-left: auto; font-size: 14px; gap: .55em }
+  .menu { display: grid; width: 44px; height: 44px; margin-right: -10px; margin-left: 10px; align-content: center; justify-content: center; gap: 5px }
+  .menu span { width: 22px; height: 2px; background: var(--ink); transition: transform 180ms var(--ease) }
+  .menu[aria-expanded=true] span:first-child { transform: translateY(3.5px) rotate(45deg) }
+  .menu[aria-expanded=true] span:last-child { transform: translateY(-3.5px) rotate(-45deg) }
+  nav#navigation {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 100%;
+    max-height: calc(100dvh - var(--head));
+    overflow-y: auto;
+    background: var(--paper);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px var(--gutter) 28px;
+    border-bottom: 1px solid var(--rule);
+    display: none;
+  }
+  nav#navigation.visible {
+    display: flex;
+    transition: transform 210ms var(--ease), opacity 140ms ease;
+    @starting-style { opacity: 0; transform: translateY(-6px) }
+  }
+  nav#navigation a { font-size: 23px; min-height: 52px; letter-spacing: -.04em }
+  .section { padding-block: max(54px, 9vw) }
+  h2 { font-size: min(12vw, 64px) }
+  .faq { display: block }
+  .faq h2 { margin-bottom: .65em }
+  .site-footer { padding-block: 44px 24px }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 5vw }
+  .site-footer .footer-brand { font-size: 24px }
+  .footer-col { font-size: 16px }
+  .back { grid-column: 1/-1; justify-self: start; font-size: 16px }
+  .footer-base { flex-direction: column; gap: .5em; margin-top: 28px; font-size: 13px }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 12px }
+  .menu { margin-left: 4px }
+  .mail { font-size: 15px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-input=pointer] { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}
+[data-input=keyboard] *, [data-input=keyboard] *::before, [data-input=keyboard] *::after { transition: none !important }
